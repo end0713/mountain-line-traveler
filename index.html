@@ -310,7 +310,7 @@
     }
 
     /* ==========================================================================
-       泛黃信紙元件（統一套用仿宋書信體）
+       泛黃信紙元件（統一套用仿宋書信體，縮小字級並貼齊格線行高）
        ========================================================================== */
     .pw {
       filter: drop-shadow(0 8px 14px rgba(36, 33, 30, 0.18));
@@ -323,7 +323,7 @@
     }
 
     .paper {
-      --lh: 2.3rem;
+      --lh: 1.95rem;
       position: relative;
       background-color: var(--letter);
       background-image: repeating-linear-gradient(
@@ -334,12 +334,12 @@
         var(--letter-line) var(--lh)
       );
       font-family: var(--font-letter);
-      font-size: 1.24rem;
+      font-size: 1.05rem;
       line-height: var(--lh);
       font-weight: 400;
       letter-spacing: 0.03em;
       color: var(--ink);
-      padding: var(--lh) 1.25rem calc(var(--lh) * 0.7) 3.1rem;
+      padding: var(--lh) 1.2rem calc(var(--lh) * 0.7) 2.9rem;
       border: 2px solid var(--ink);
       border-bottom: 0;
       border-radius: 10px 14px 0 0;
@@ -359,7 +359,7 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      left: 2.2rem;
+      left: 2.1rem;
       width: 4px;
       border-left: 1px solid rgba(198, 73, 30, 0.45);
       border-right: 1px solid rgba(198, 73, 30, 0.45);
@@ -1528,7 +1528,7 @@
     }
 
     .guide-note {
-      font-size: 1.18rem;
+      font-size: 1.02rem;
     }
 
     .spots {
@@ -1868,15 +1868,13 @@
         folk: '過去車站站務人員_去背.png',
         view: '當代文化導覽者_去背.png'
       };
-
-      /* 預載轉 Data URL 快取，確保 SVG 匯出 PNG 時完全不發生跨域畫布污染 */
+      /* 預載轉 Data URL 快取，確保本機開啟或匯出 PNG 時圖片皆可穩定顯示 */
       var ART_DATA = {};
       function preloadCustomArt() {
         Object.keys(CUSTOM_ART).forEach(function (k) {
           var src = CUSTOM_ART[k];
           if (!src) return;
           var img = new Image();
-          img.crossOrigin = 'anonymous';
           img.onload = function () {
             try {
               var c = document.createElement('canvas');
@@ -1884,8 +1882,10 @@
               c.height = img.naturalHeight || img.height;
               c.getContext('2d').drawImage(img, 0, 0);
               ART_DATA[k] = c.toDataURL('image/png');
-              if (cur && cur.key) refreshCard();
-            } catch (e) {}
+            } catch (e) {
+              ART_DATA[k] = src;
+            }
+            if (cur && cur.key) refreshCard();
           };
           img.src = src;
         });
@@ -2902,7 +2902,6 @@
         var stationBox = $('#introStationDecor');
         if (stationBox && CUSTOM_ART.station) {
           var testStation = new Image();
-          testStation.crossOrigin = 'anonymous';
           testStation.onload = function () {
             var finalSrc = CUSTOM_ART.station;
             try {
