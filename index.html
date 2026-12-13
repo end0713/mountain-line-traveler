@@ -1,0 +1,2990 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>山線旅人檔案 — 你是什麼樣的旅人？</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 載入：老台鐵重磅鉛字宋體 (Noto Serif TC 700/900)、台灣公文黑體 (Noto Sans TC)、仿宋替代書信體 (LXGW WenKai TC) 與經典英文襯線體 (Playfair Display) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Playfair+Display:wght@600;700&display=swap">
+  <style>
+    :root {
+      /* 台灣鐵路（TRA）經典莒光號 × E200/E400 電力機車塗裝配色 */
+      --bg: #EFE5CE;
+      --surface: #FBF4E4;
+      --paper: #F7EED8;
+      --ink: #24211E;
+      --tra-orange: #D95B16;
+      --tra-orange-deep: #B5430B;
+      --tra-blue: #1D3557;
+      --tra-navy: #14243B;
+      --tra-yellow: #E5A91A;
+      --tra-black: #22201E;
+      --seal: #C63D22;
+      --gold: #A87E1E;
+      --muted: #5C5245;
+      --line: #CBBBA0;
+      --kraft: #DFC9A2;
+      --letter: #FBF6E8;
+      --letter-line: rgba(29, 53, 87, 0.16);
+
+      /* 方案 B：經典老台鐵硬票風字體系統（重磅鉛字宋體 × 台灣公文黑體 × 仿宋書信體） */
+      --font-display: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+      --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      --font-ui: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      --font-hand: "FangSong", "STFangsong", "仿宋", "LXGW WenKai TC", "DFKai-SB", "BiauKai", serif;
+      --font-lat: "Playfair Display", "Noto Serif TC", Georgia, serif;
+
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(rgba(36, 33, 30, 0.05) 1px, transparent 0),
+        url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .28 0 0 0 0 .20 0 0 0 0 .12 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 26px 26px, 240px 240px;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 1.03rem;
+      line-height: 1.88;
+      font-feature-settings: "palt" 1;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 900;
+      text-wrap: balance;
+      margin: 0;
+      line-height: 1.32;
+    }
+
+    p { margin: 0; }
+    :focus-visible { outline: 3px solid var(--tra-orange); outline-offset: 3px; }
+    [data-focus]:focus { outline: none; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* ============================================================
+       手寫泛黃信紙（採用仿宋書信字體 + 手繪蠟筆邊框）
+       ============================================================ */
+    .pw {
+      filter: drop-shadow(0 5px 8px rgba(36, 33, 30, 0.16));
+      margin-top: 1.15rem;
+    }
+    .pw.tilt { transform: rotate(-0.5deg); }
+    .paper {
+      --lh: 2.2rem;
+      position: relative;
+      background-color: var(--letter);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent calc(var(--lh) - 1px),
+        var(--letter-line) calc(var(--lh) - 1px),
+        var(--letter-line) var(--lh)
+      );
+      font-family: var(--font-hand);
+      font-size: 1.24rem;
+      line-height: var(--lh);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      padding: calc(var(--lh) * 0.92) 1.2rem calc(var(--lh) * 0.65) 3.15rem;
+      border-radius: 6px 8px 0 0;
+      border: 0;
+      clip-path: polygon(
+        0 0, 100% 0,
+        100% calc(100% - 4px), 96% 100%, 92% calc(100% - 3px), 88% 100%,
+        84% calc(100% - 5px), 80% calc(100% - 1px), 76% 100%, 72% calc(100% - 4px),
+        68% calc(100% - 1px), 64% 100%, 60% calc(100% - 3px), 56% 100%,
+        52% calc(100% - 5px), 48% calc(100% - 1px), 44% 100%, 40% calc(100% - 4px),
+        36% 100%, 32% calc(100% - 2px), 28% 100%, 24% calc(100% - 5px),
+        20% calc(100% - 1px), 16% 100%, 12% calc(100% - 4px), 8% calc(100% - 1px),
+        4% 100%, 0 calc(100% - 3px)
+      );
+    }
+    .paper::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1.5px solid rgba(36, 33, 30, 0.35);
+      border-bottom: 0;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+    .paper::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 2.25rem;
+      width: 4px;
+      border-left: 1px solid rgba(217, 91, 22, 0.55);
+      border-right: 1px solid rgba(29, 53, 87, 0.35);
+    }
+    .paper p + p { margin-top: var(--lh); }
+
+    /* ============================================================
+       開場（全螢幕山谷場景 × E407 / E211 電力機車牽引莒光號編組）
+       ============================================================ */
+    #intro {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+    }
+    #intro .hero {
+      max-width: none;
+      width: 100%;
+      margin: 0;
+    }
+    #intro .stage {
+      position: relative;
+      height: auto;
+      min-height: calc(100svh - 3.9rem);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #F6ECD6 0%, #EFE2C4 62%, #E3D1AC 100%);
+    }
+    #intro .stage i {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-repeat: repeat-x;
+      background-size: 460px 100%;
+    }
+    /* 平滑遠近山脈背景 */
+    #intro .stage .m1 {
+      height: 58%;
+      z-index: 0;
+      background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='120' viewBox='0 0 460 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V66L68 36L138 68L220 20L302 64L380 34L460 66V120Z' fill='%23C6D0BE'/%3E%3C/svg%3E");
+    }
+    #intro .stage .m2 {
+      height: 40%;
+      z-index: 0;
+      background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='120' viewBox='0 0 460 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V74L76 46L158 76L242 38L328 74L398 52L460 74V120Z' fill='%236B8265'/%3E%3C/svg%3E");
+    }
+    /* 架空電車線與 168 里程牌圖層 */
+    #intro .catenary-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 3.1rem;
+      height: 11.5rem;
+      z-index: 1;
+      pointer-events: none;
+    }
+    #intro .catenary-layer svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    /* 開場右後方山坡點綴：勝興車站插畫（保留手繪質感） */
+    #intro .intro-station-decor {
+      position: absolute;
+      right: max(4%, 1.2rem);
+      bottom: 3.25rem;
+      width: clamp(8.5rem, 22vw, 14.5rem);
+      z-index: 1;
+      pointer-events: none;
+      opacity: 1;
+      filter: drop-shadow(0 3px 0 rgba(36, 33, 30, 0.25));
+    }
+    #intro .intro-station-decor img,
+    #intro .intro-station-decor svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    /* 鐵軌路基：台鐵深藍＋莒光橘＋黃色枕木節奏 */
+    #intro .stage .gnd {
+      height: 3.2rem;
+      z-index: 2;
+      background-color: var(--tra-blue);
+      background-image:
+        linear-gradient(var(--tra-orange), var(--tra-orange)),
+        repeating-linear-gradient(90deg, var(--tra-yellow) 0 12px, transparent 12px 26px);
+      background-size: 100% 4px, 100% 4px;
+      background-position: 0 0, 0 0.55rem;
+      background-repeat: no-repeat;
+      border-top: 2px solid var(--ink);
+    }
+
+    /* E407 / E211 電力機車牽引莒光號編組（實心不透明手繪蠟筆質感） */
+    #intro .trainrow {
+      position: absolute;
+      left: 0;
+      bottom: 2.95rem;
+      width: clamp(46rem, 118vw, 88rem);
+      max-width: none;
+      z-index: 3;
+      transform: translateX(-108%);
+      will-change: transform;
+      pointer-events: none;
+    }
+    #intro .trainrow svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: url(#wobble) drop-shadow(0 4px 0 rgba(36, 33, 30, 0.25));
+    }
+    #intro .stage.play .trainrow {
+      animation: pass 9.6s cubic-bezier(0.32, 0.02, 0.52, 0.98) 0.25s forwards;
+    }
+    @keyframes pass {
+      from { transform: translateX(-108%); }
+      to { transform: translateX(102vw); }
+    }
+
+    /* 飄落的匿名信封（套用手繪線條質感） */
+    #intro .flyer {
+      position: absolute;
+      left: 50%;
+      bottom: clamp(6.4rem, 17svh, 8.8rem);
+      width: clamp(4.8rem, 11vw, 6.4rem);
+      margin-left: calc(clamp(4.8rem, 11vw, 6.4rem) / -2);
+      z-index: 4;
+      border: 0;
+      background: none;
+      padding: 0;
+      font: inherit;
+      cursor: default;
+      opacity: 0;
+      transform: translate(-6rem, -14rem) rotate(-28deg);
+    }
+    #intro .flyer:not(:disabled) { cursor: pointer; }
+    #intro .flyer svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: url(#wobble) drop-shadow(0 4px 0 rgba(36, 33, 30, 0.35));
+    }
+    .tra-header-inner {
+      max-width: 44rem;
+      margin: 0 auto;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .tra-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding-block: 0.1rem;
+    }
+    .tra-emblem {
+      width: 2.15rem;
+      height: 2.15rem;
+      flex: none;
+    }
+    .tra-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+    .tra-brand-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
+      color: var(--tra-blue);
+    }
+    .tra-brand-sub {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+    .tra-ledger-meta {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: right;
+      border-left: 1.5px solid rgba(29, 53, 87, 0.35);
+      padding-left: 0.85rem;
+      font-family: var(--font-ui);
+      line-height: 1.3;
+    }
+    .tra-ledger-line {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--tra-orange-deep);
+    }
+    .tra-ledger-year {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-top: 0.12rem;
+    }
+
+    .wrap {
+      max-width: 44rem;
+      margin-inline: auto;
+      padding-block: 1.35rem 3.5rem;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+    .wrap:has(#intro:not([hidden])) {
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    /* ============================================================
+       活版雙線邊框容器（取代制式大圓角，回歸台鐵海報/公文印刷框）
+       ============================================================ */
+    .poster-frame {
+      position: relative;
+      background: var(--surface);
+      border: 2.5px solid var(--tra-blue);
+      border-radius: 6px;
+      padding: 1.5rem 1.35rem 1.85rem;
+      box-shadow: 0 4px 0 rgba(29, 53, 87, 0.18);
+    }
+    .poster-frame::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid var(--tra-orange);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+    .poster-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1.5px solid var(--tra-blue);
+    }
+    .poster-corner-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--tra-blue);
+    }
+    .poster-corner-tag .dot {
+      display: inline-grid;
+      place-items: center;
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 50%;
+      background: var(--tra-orange);
+      color: #FFF9EE;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 0.72rem;
+      letter-spacing: 0;
+    }
+
+    /* ============================================================
+       硬票主按鈕（Edmonson Ticket 直切微圓角 + 活版雙線框）
+       ============================================================ */
+    .btn {
+      font: inherit;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.72rem 1.8rem;
+      min-height: 2.95rem;
+      background: var(--tra-orange);
+      color: #FFF9EE;
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      box-shadow: 0 3px 0 var(--ink);
+      position: relative;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.12s ease;
+    }
+    .btn::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 1px solid rgba(255, 249, 238, 0.48);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+    .btn:hover {
+      background: var(--tra-orange-deep);
+    }
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+    .btn.secondary {
+      background: var(--tra-blue);
+      color: #FFF9EE;
+    }
+    .btn.secondary:hover {
+      background: var(--tra-navy);
+    }
+    .btn.ghost {
+      background: var(--surface);
+      color: var(--tra-blue);
+      border-color: var(--tra-blue);
+      box-shadow: 0 3px 0 var(--tra-blue);
+    }
+    .btn.ghost::after {
+      border-color: rgba(29, 53, 87, 0.2);
+    }
+    .btn.ghost:hover {
+      background: var(--tra-blue);
+      color: #FFF9EE;
+    }
+
+    .linkbtn {
+      font: inherit;
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: none;
+      border: 0;
+      color: var(--tra-blue);
+      cursor: pointer;
+      padding: 0.45rem 0;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .linkbtn:hover { color: var(--tra-orange-deep); }
+
+    /* ============================================================
+       朱紅木刻印章（帶微幅自然傾角，消除機械對稱感）
+       ============================================================ */
+    .seal {
+      display: inline-block;
+      background: var(--seal);
+      color: #FFF8EC;
+      border-radius: 3px;
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-family: var(--font-display);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      line-height: 1.1;
+      padding: 0.5rem 0.36rem;
+      box-shadow: inset 0 0 0 2px var(--seal), inset 0 0 0 3.5px rgba(255, 248, 236, 0.78);
+      transform: rotate(-1.5deg);
+      filter: url(#softp);
+    }
+
+    /* ============================================================
+       手寫泛黃信紙（採用仿宋書信字體）
+       ============================================================ */
+    .pw {
+      filter: drop-shadow(0 5px 8px rgba(36, 33, 30, 0.16));
+      margin-top: 1.15rem;
+    }
+    .pw.tilt { transform: rotate(-0.5deg); }
+    .paper {
+      --lh: 2.2rem;
+      position: relative;
+      background-color: var(--letter);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent calc(var(--lh) - 1px),
+        var(--letter-line) calc(var(--lh) - 1px),
+        var(--letter-line) var(--lh)
+      );
+      font-family: var(--font-hand);
+      font-size: 1.24rem;
+      line-height: var(--lh);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      padding: calc(var(--lh) * 0.92) 1.2rem calc(var(--lh) * 0.65) 3.15rem;
+      border-radius: 3px 3px 0 0;
+      border: 1.5px solid rgba(36, 33, 30, 0.35);
+      border-bottom: 0;
+      clip-path: polygon(
+        0 0, 100% 0,
+        100% calc(100% - 4px), 96% 100%, 92% calc(100% - 3px), 88% 100%,
+        84% calc(100% - 5px), 80% calc(100% - 1px), 76% 100%, 72% calc(100% - 4px),
+        68% calc(100% - 1px), 64% 100%, 60% calc(100% - 3px), 56% 100%,
+        52% calc(100% - 5px), 48% calc(100% - 1px), 44% 100%, 40% calc(100% - 4px),
+        36% 100%, 32% calc(100% - 2px), 28% 100%, 24% calc(100% - 5px),
+        20% calc(100% - 1px), 16% 100%, 12% calc(100% - 4px), 8% calc(100% - 1px),
+        4% 100%, 0 calc(100% - 3px)
+      );
+    }
+    .paper::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 2.25rem;
+      width: 4px;
+      border-left: 1px solid rgba(217, 91, 22, 0.55);
+      border-right: 1px solid rgba(29, 53, 87, 0.35);
+    }
+    .paper p + p { margin-top: var(--lh); }
+
+    /* ============================================================
+       開場（全螢幕山谷場景 × E407 / E211 電力機車牽引莒光號編組）
+       ============================================================ */
+    #intro {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+    }
+    #intro .hero {
+      max-width: none;
+      width: 100%;
+      margin: 0;
+    }
+    #intro .stage {
+      position: relative;
+      height: auto;
+      min-height: calc(100svh - 3.9rem);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #F6ECD6 0%, #EFE2C4 62%, #E3D1AC 100%);
+    }
+    #intro .stage i {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-repeat: repeat-x;
+      background-size: 460px 100%;
+    }
+    #intro .stage .m1 {
+      height: 58%;
+      z-index: 0;
+      background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='120' viewBox='0 0 460 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V66L68 36L138 68L220 20L302 64L380 34L460 66V120Z' fill='%23C6D0BE'/%3E%3C/svg%3E");
+    }
+    #intro .stage .m2 {
+      height: 40%;
+      z-index: 0;
+      background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='120' viewBox='0 0 460 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V74L76 46L158 76L242 38L328 74L398 52L460 74V120Z' fill='%236B8265'/%3E%3C/svg%3E");
+    }
+    /* 架空電車線與 168 里程牌圖層 */
+    #intro .catenary-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 3.1rem;
+      height: 11.5rem;
+      z-index: 1;
+      pointer-events: none;
+    }
+    #intro .catenary-layer svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    /* 開場右後方山坡點綴：勝興車站插畫（支援使用者手繪圖或向量備援） */
+    #intro .intro-station-decor {
+      position: absolute;
+      right: max(4%, 1.2rem);
+      bottom: 3.25rem;
+      width: clamp(8.5rem, 22vw, 14.5rem);
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.94;
+      filter: drop-shadow(0 3px 0 rgba(36, 33, 30, 0.25));
+    }
+    #intro .intro-station-decor img,
+    #intro .intro-station-decor svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    /* 鐵軌路基：台鐵深藍＋莒光橘＋黃色枕木節奏 */
+    #intro .stage .gnd {
+      height: 3.2rem;
+      z-index: 2;
+      background-color: var(--tra-blue);
+      background-image:
+        linear-gradient(var(--tra-orange), var(--tra-orange)),
+        repeating-linear-gradient(90deg, var(--tra-yellow) 0 12px, transparent 12px 26px);
+      background-size: 100% 4px, 100% 4px;
+      background-position: 0 0, 0 0.55rem;
+      background-repeat: no-repeat;
+      border-top: 2px solid var(--ink);
+    }
+
+    /* E407 / E211 電力機車牽引莒光號編組（加大比例、放慢駛過） */
+    #intro .trainrow {
+      position: absolute;
+      left: 0;
+      bottom: 2.95rem;
+      width: clamp(46rem, 118vw, 88rem);
+      max-width: none;
+      z-index: 3;
+      transform: translateX(-108%);
+      will-change: transform;
+      pointer-events: none;
+    }
+    #intro .trainrow svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 4px 0 rgba(36, 33, 30, 0.22));
+    }
+    #intro .stage.play .trainrow {
+      animation: pass 9.6s cubic-bezier(0.32, 0.02, 0.52, 0.98) 0.25s forwards;
+    }
+    @keyframes pass {
+      from { transform: translateX(-108%); }
+      to { transform: translateX(102vw); }
+    }
+
+    /* 飄落的匿名信封（停留位置調高至山谷草坡中央偏上，方便點擊） */
+    #intro .flyer {
+      position: absolute;
+      left: 50%;
+      bottom: clamp(6.4rem, 17svh, 8.8rem);
+      width: clamp(4.8rem, 11vw, 6.4rem);
+      margin-left: calc(clamp(4.8rem, 11vw, 6.4rem) / -2);
+      z-index: 4;
+      border: 0;
+      background: none;
+      padding: 0;
+      font: inherit;
+      cursor: default;
+      opacity: 0;
+      transform: translate(-6rem, -14rem) rotate(-28deg);
+    }
+    #intro .flyer:not(:disabled) { cursor: pointer; }
+    #intro .flyer svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 4px 0 rgba(36, 33, 30, 0.35));
+    }
+    #intro .stage.play .flyer {
+      animation: flydrift 4.8s ease-in-out 5.6s forwards;
+    }
+    @keyframes flydrift {
+      0% { opacity: 0; transform: translate(-6rem, calc(min(48svh, 22rem) * -1)) rotate(-28deg); }
+      10% { opacity: 1; }
+      30% { transform: translate(4.5rem, calc(min(48svh, 22rem) * -0.66)) rotate(20deg); }
+      55% { transform: translate(-3.5rem, calc(min(48svh, 22rem) * -0.36)) rotate(-15deg); }
+      78% { transform: translate(2rem, calc(min(48svh, 22rem) * -0.12)) rotate(10deg); }
+      100% { opacity: 1; transform: translate(0, 0) rotate(-4deg); }
+    }
+    #intro .flyer .tap {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 0.55rem);
+      transform: translateX(-50%);
+      white-space: nowrap;
+      background: var(--tra-blue);
+      color: #FFF9EE;
+      border: 1.5px solid #FFF9EE;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: 0.14em;
+      padding: 0.32rem 0.9rem;
+      border-radius: 3px;
+      box-shadow: 0 3px 0 var(--ink);
+      opacity: 0;
+      pointer-events: none;
+    }
+    #intro .flyer .tap::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      margin-left: -6px;
+      border: 6px solid transparent;
+      border-top-color: var(--tra-blue);
+    }
+    #intro .stage.landed:not(.opened) .tap {
+      opacity: 1;
+      animation: bob 1.5s ease-in-out infinite;
+    }
+    #intro .stage.landed:not(.opened) .envsvg svg {
+      animation: nudge 1.8s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+    /* 點開信封後，空信封平滑淡出退場，徹底避免與「帶著信出發」按鈕重疊 */
+    #intro .stage.opened .flyer {
+      opacity: 0;
+      transform: translateY(1rem) scale(0.92);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      pointer-events: none;
+      animation: none;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -5px); }
+    }
+    @keyframes nudge {
+      0%, 100% { transform: rotate(0); }
+      25% { transform: rotate(-4deg); }
+      75% { transform: rotate(4deg); }
+    }
+
+    /* 天空層標題與引導文字 */
+    #intro .sky {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      width: 100%;
+      max-width: 38rem;
+      margin: 0 auto;
+      padding: 1.5rem max(16px, env(safe-area-inset-left, 0px)) 7.5rem;
+      text-align: center;
+      pointer-events: none;
+    }
+    #intro .sky .btn,
+    #intro .sky #letterBox {
+      pointer-events: auto;
+    }
+    .rtitle {
+      margin: 0 auto;
+      max-width: 34rem;
+    }
+    .rname {
+      display: flex;
+      justify-content: center;
+      gap: 0.14em;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2.1rem, 11vw, 3.35rem);
+      line-height: 1.1;
+      color: var(--tra-blue);
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.72);
+    }
+    .rname span { display: block; text-align: center; }
+    .rrail {
+      height: 6px;
+      margin: 0.65rem auto 0;
+      max-width: 24rem;
+      background:
+        linear-gradient(var(--tra-orange), var(--tra-orange)) 0 0 / 100% 3px no-repeat,
+        linear-gradient(var(--tra-blue), var(--tra-blue)) 0 5px / 100% 1.5px no-repeat;
+    }
+    .rsub {
+      text-align: center;
+      margin-top: 0.55rem;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      padding-left: 0.34em;
+      color: var(--tra-blue);
+    }
+    #intro .sky .gtext {
+      padding: 1rem 0 0;
+      min-height: 4.2rem;
+    }
+    #intro .sky .narr {
+      color: var(--ink);
+      font-weight: 700;
+      line-height: 1.72;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.82);
+    }
+    #intro .sky #letterBox {
+      max-width: 34rem;
+      margin: 1rem auto 0;
+      text-align: left;
+    }
+    #intro .sky #afterOpen {
+      max-width: 22rem;
+      margin: 0.9rem auto 0;
+      padding: 0.9rem 1.25rem 1.05rem;
+      background: rgba(251, 244, 228, 0.92);
+      border: 1.5px solid rgba(29, 53, 87, 0.38);
+      border-radius: 4px;
+      box-shadow: 0 4px 12px rgba(36, 33, 30, 0.14);
+      backdrop-filter: blur(4px);
+    }
+    #intro .sky #afterOpen .narr {
+      margin-top: 0.15rem;
+      text-shadow: none;
+    }
+    #intro .sky .intro-actions {
+      margin-top: 0.85rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* ============================================================
+       題目頁：硬式車票選項 × 剪票進度列
+       ============================================================ */
+    .journey {
+      padding-inline: 1.5rem;
+      margin-top: 0.1rem;
+    }
+    .jrail {
+      position: relative;
+      height: 3.4rem;
+    }
+    .jline, .jdone {
+      position: absolute;
+      left: 0;
+      bottom: 0.45rem;
+      height: 8px;
+    }
+    .jline {
+      right: 0;
+      background:
+        linear-gradient(var(--line), var(--line)) 0 0 / 100% 2px no-repeat,
+        repeating-linear-gradient(90deg, var(--line) 0 3px, transparent 3px 10px) 0 100% / 100% 5px no-repeat;
+    }
+    .jdone {
+      width: 0;
+      transition: width 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+      background:
+        linear-gradient(var(--tra-orange), var(--tra-orange)) 0 0 / 100% 2.5px no-repeat,
+        repeating-linear-gradient(90deg, var(--tra-blue) 0 3px, transparent 3px 10px) 0 100% / 100% 5px no-repeat;
+    }
+    .jdots { position: absolute; inset: 0; }
+    .jdots i {
+      position: absolute;
+      bottom: calc(0.45rem - 2px);
+      width: 14px;
+      height: 14px;
+      margin-left: -7px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2.5px solid var(--tra-blue);
+      box-sizing: border-box;
+    }
+    .jdots i.done {
+      background: var(--tra-blue);
+    }
+    .jdots i.now {
+      background: var(--tra-orange);
+      border-color: var(--ink);
+      transform: scale(1.18);
+    }
+    .train {
+      position: absolute;
+      left: 0;
+      bottom: calc(0.45rem + 5px);
+      width: 3.7rem;
+      margin-left: -1.85rem;
+      transition: left 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .train svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      filter: url(#wobble);
+    }
+    .train .sm {
+      fill: var(--tra-orange);
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spark 1.6s ease-out infinite;
+    }
+    .train .sm:nth-child(2) { animation-delay: 0.8s; }
+    @keyframes spark {
+      0% { opacity: 0.9; transform: scale(0.6); }
+      100% { opacity: 0; transform: translate(-8px, -10px) scale(1.4); }
+    }
+
+    .qhead {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-top: 1.15rem;
+    }
+    .qhead .seal { font-size: 0.95rem; }
+    .stop-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+    .stop-km {
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--tra-orange-deep);
+    }
+    .stopname {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--tra-blue);
+      letter-spacing: 0.08em;
+    }
+
+    .qbox {
+      margin-top: 1.15rem;
+      animation: rise 0.25s ease-out;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+    .scene {
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 1.03rem;
+      line-height: 1.88;
+    }
+    .ask {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--tra-blue);
+      margin-top: 0.75rem;
+      line-height: 1.48;
+      padding-left: 0.75rem;
+      border-left: 3.5px solid var(--tra-orange);
+    }
+    .after {
+      color: var(--muted);
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+
+    /* 硬式車票選項卡片（Edmonson Ticket 比例與左側剪票虛線，A/B/C/D 圓圈完全居中對齊） */
+    .opts {
+      display: grid;
+      gap: 0.95rem;
+      margin-top: 1.25rem;
+      padding: 0;
+      list-style: none;
+    }
+    .ticket-opt {
+      position: relative;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      box-shadow: 0 2px 0 rgba(36, 33, 30, 0.2);
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .ticket-opt::before {
+      content: none;
+    }
+    .ticket-opt::after {
+      content: "";
+      position: absolute;
+      top: 0.55rem;
+      bottom: 0.55rem;
+      left: 3.7rem;
+      border-left: 1.5px dashed rgba(36, 33, 30, 0.35);
+      pointer-events: none;
+    }
+    .ticket-opt:hover {
+      background: #FFF9EE;
+      border-color: var(--tra-orange);
+      transform: translateY(-1px);
+    }
+    .ticket-opt:has(.opt[aria-pressed="true"]) {
+      background: var(--tra-orange);
+      border-color: var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+    }
+    .ticket-opt:has(.opt[aria-pressed="true"])::after {
+      border-left-color: rgba(255, 249, 238, 0.55);
+    }
+    .opt {
+      width: 100%;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 2.15rem 1fr;
+      gap: 1.45rem;
+      align-items: center;
+      background: transparent;
+      border: 0;
+      padding: 0.85rem 1.15rem 0.85rem 0.8rem;
+      line-height: 1.75;
+    }
+    .opt .key {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0;
+      line-height: 1;
+      width: 2.15rem;
+      height: 2.15rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--tra-blue);
+      color: var(--tra-blue);
+      background: var(--surface);
+      box-sizing: border-box;
+      flex: none;
+    }
+    .opt b {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      color: var(--tra-blue);
+    }
+    .opt[aria-pressed="true"] { color: #FFF9EE; }
+    .opt[aria-pressed="true"] b { color: #FFF9EE; }
+    .opt[aria-pressed="true"] .key {
+      background: #FFF9EE;
+      color: var(--tra-orange-deep);
+      border-color: var(--ink);
+    }
+    .quiznav {
+      margin-top: 1.35rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ============================================================
+       過渡頁：莒光號客車車窗視差 × 復興號手繪插畫點綴
+       ============================================================ */
+    .bscene {
+      position: relative;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 1.35rem 1.25rem 2.25rem;
+      overflow: hidden;
+      border: 2.5px solid var(--tra-blue);
+      border-radius: 6px;
+      box-shadow: 0 4px 0 rgba(29, 53, 87, 0.2);
+    }
+    .bscene::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid var(--tra-orange);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+    /* 莒光號客車內部與窗外山林（手繪蠟筆框線） */
+    .carriage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--tra-blue);
+    }
+    .win {
+      position: relative;
+      height: 11.5rem;
+      overflow: hidden;
+      border: 6px solid var(--tra-orange);
+      border-radius: 16px;
+      background: linear-gradient(180deg, #F7ECD3 0%, #E6D3AA 100%);
+      box-shadow: 0 0 0 2.5px var(--ink), inset 0 6px 14px rgba(36, 33, 30, 0.22);
+    }
+    .win .ly {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-repeat: repeat-x;
+      background-size: 400px 100%;
+      animation: drift linear infinite;
+    }
+    .win .l1 {
+      height: 78%;
+      background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='100' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V62L60 38L120 60L190 22L260 58L330 34L400 62V100Z' fill='%23C6D0BE'/%3E%3C/svg%3E");
+      animation-duration: 56s;
+    }
+    .win .l2 {
+      height: 62%;
+      background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='100' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V70L70 46L140 72L210 40L290 70L350 50L400 70V100Z' fill='%237D9376'/%3E%3C/svg%3E");
+      animation-duration: 28s;
+    }
+    .win .l3 {
+      height: 42%;
+      background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='100' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V78L50 64L120 80L200 58L270 80L340 66L400 78V100Z' fill='%234A6347'/%3E%3C/svg%3E");
+      animation-duration: 13s;
+    }
+    .win .ground {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 14%;
+      background: var(--tra-blue);
+      border-top: 2px solid var(--tra-yellow);
+    }
+    .win .mull {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 6px;
+      margin-left: -3px;
+      background: var(--tra-orange);
+      border-left: 1.5px solid var(--ink);
+      border-right: 1.5px solid var(--ink);
+    }
+    .win::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, rgba(255, 255, 255, 0.25) 0 16%, transparent 16% 24%, rgba(255, 255, 255, 0.14) 24% 28%, transparent 28%);
+      pointer-events: none;
+    }
+    @keyframes drift {
+      to { background-position-x: -400px; }
+    }
+
+    /* 過渡頁插畫裝裱框：復興號有色.png（無圖時自動呈現向量復興號列車） */
+    .bridge-art-wrap {
+      margin: 1.25rem auto 0;
+      width: min(19rem, 86%);
+      padding: 0.55rem 0.65rem 0.45rem;
+      background: var(--paper);
+      border: 1.5px solid var(--tra-blue);
+      border-radius: 4px;
+      transform: rotate(-1.2deg);
+      box-shadow: 0 3px 0 rgba(29, 53, 87, 0.18);
+      animation: rise 0.6s ease-out 0.3s backwards;
+    }
+    .bridge-art-frame {
+      background: linear-gradient(180deg, #FBF4E4 0%, #EFE2C4 100%);
+      border: 1px dashed rgba(29, 53, 87, 0.4);
+      padding: 0.35rem;
+      border-radius: 2px;
+    }
+    .bridge-art-frame img,
+    .bridge-art-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 7.5rem;
+      object-fit: contain;
+    }
+    .bridge-art-cap {
+      margin-top: 0.35rem;
+      text-align: center;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .bridge {
+      padding-top: 1.25rem;
+      display: grid;
+      gap: 1.2rem;
+      text-align: center;
+      justify-items: center;
+    }
+    .bridge p {
+      animation: rise 0.6s ease-out backwards;
+      max-width: 31rem;
+    }
+    .bridge .b1 { font-family: var(--font-display); font-size: 1.32rem; font-weight: 900; color: var(--tra-blue); animation-delay: 0s; }
+    .bridge .b2 { font-family: var(--font-display); font-size: 1.42rem; font-weight: 900; color: var(--ink); animation-delay: 0.45s; }
+    .bridge .b3 { color: var(--muted); animation-delay: 0.9s; }
+    .bridge .b4 { animation-delay: 1.35s; }
+    .stampname {
+      display: inline-flex;
+      gap: 0.28rem;
+      vertical-align: middle;
+      margin-inline: 0.35em;
+    }
+    .stampname i {
+      font-style: normal;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.55rem;
+      line-height: 1;
+      width: 2.55rem;
+      height: 2.55rem;
+      background: var(--tra-orange);
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      color: #FFF9EE;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 0 var(--ink);
+    }
+    .bridge .b5 { animation-delay: 1.85s; }
+    .bridge .b6 { font-family: var(--font-display); font-weight: 900; font-size: 1.18rem; color: var(--tra-orange-deep); animation-delay: 2.25s; }
+    .bridge .go { animation: rise 0.6s ease-out 2.65s backwards; margin-top: 0.5rem; }
+
+    /* ============================================================
+       結果頁：牛皮紙公文袋 × 旅人署名 × 檔案卡 & 引路人回信
+       ============================================================ */
+    #result {
+      position: relative;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      min-height: calc(100svh - 3.9rem);
+      overflow: hidden;
+      background: linear-gradient(180deg, #F6ECD6 0%, #EFE2C4 62%, #E3D1AC 100%);
+      display: flex;
+      flex-direction: column;
+    }
+    #result[hidden] { display: none; }
+    #result .rscene {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    #result .rscene i {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-repeat: repeat-x;
+      background-size: 460px 100%;
+    }
+    #result .rscene .m1 {
+      height: min(36%, 14rem);
+      background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='120' viewBox='0 0 460 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V66L68 36L138 68L220 20L302 64L380 34L460 66V120Z' fill='%23C6D0BE'/%3E%3C/svg%3E");
+    }
+    #result .rscene .m2 {
+      height: min(24%, 9.5rem);
+      background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='120' viewBox='0 0 460 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V74L76 46L158 76L242 38L328 74L398 52L460 74V120Z' fill='%236B8265'/%3E%3C/svg%3E");
+    }
+    #result .rscene .gnd {
+      height: 2.6rem;
+      background-color: var(--tra-blue);
+      background-image:
+        linear-gradient(var(--tra-orange), var(--tra-orange)),
+        repeating-linear-gradient(90deg, var(--tra-yellow) 0 12px, transparent 12px 26px);
+      background-size: 100% 4px, 100% 4px;
+      background-position: 0 0, 0 0.5rem;
+      background-repeat: no-repeat;
+      border-top: 2px solid var(--ink);
+    }
+    #result .rin {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      width: 100%;
+      max-width: 38rem;
+      margin: 0 auto;
+      padding: 1.35rem max(16px, env(safe-area-inset-left, 0px)) 5.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .res-label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-ui);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--tra-blue);
+    }
+
+    /* 未拆封公文檔案袋 */
+    .sealed {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.5rem;
+    }
+    .sealed[hidden] { display: none; }
+    .unseal {
+      display: block;
+      width: 100%;
+      max-width: 26rem;
+      margin: 0 auto;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      font: inherit;
+      color: var(--ink);
+      text-align: center;
+    }
+    .closed {
+      position: relative;
+      display: block;
+      height: 13rem;
+      background: var(--kraft);
+      border: 2.5px solid var(--ink);
+      border-radius: 6px;
+      box-shadow: 0 5px 0 var(--ink);
+      overflow: hidden;
+    }
+    .closed::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 62%;
+      background: #CFAF7A;
+      border-bottom: 2px solid var(--ink);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+    .closed::after {
+      content: "舊山線踏查卷宗 ・ 親啟";
+      position: absolute;
+      bottom: 0.7rem;
+      left: 0;
+      right: 0;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--tra-blue);
+    }
+    .closed .seal {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      z-index: 1;
+      transform: translate(-50%, -50%) rotate(-5deg);
+      font-size: 1.15rem;
+    }
+    .unseal .t {
+      display: block;
+      margin-top: 1.15rem;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.32rem;
+      color: var(--tra-blue);
+    }
+    .unseal .s {
+      display: block;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0.2rem;
+    }
+    .unseal:hover .closed { filter: brightness(1.03); }
+
+    /* 已拆封檔案袋與雙面切換 */
+    .pouch {
+      max-width: 31rem;
+      margin: 1.1rem auto 0;
+      filter: drop-shadow(0 8px 12px rgba(36, 33, 30, 0.22));
+    }
+    .pouch-back {
+      position: relative;
+      background: #CFAF7A;
+      border: 2.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 1.55rem 0.9rem 0;
+    }
+    .pouch-back::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0.55rem;
+      width: 3.4rem;
+      height: 0.42rem;
+      border-radius: 2px;
+      background: var(--ink);
+      opacity: 0.28;
+      transform: translateX(-50%);
+    }
+    .letterface {
+      position: relative;
+      z-index: 1;
+      padding: 0.3rem 0.1rem 1.1rem;
+      animation: slideout 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+    .letterface .sec { margin: 0.15rem 0 0.75rem; }
+    /* 故事引路人肖像框（支援去背角色 PNG 與無圖時的蠟筆頭像備援） */
+    .guide-profile {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 0.65rem;
+      background: var(--surface);
+      border: 2px solid var(--tra-blue);
+      border-radius: 4px;
+      box-shadow: 0 3px 0 rgba(29, 53, 87, 0.16);
+    }
+    .guide-avatar {
+      width: 4.8rem;
+      height: 5.2rem;
+      flex: none;
+      background: linear-gradient(180deg, #FBF6E8 0%, #E7D7B7 100%);
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .guide-avatar img,
+    .guide-avatar svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+    }
+    .guide-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .guide-badge {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #FFF9EE;
+      background: var(--tra-orange);
+      padding: 0.15rem 0.5rem;
+      border-radius: 2px;
+      margin-bottom: 0.3rem;
+    }
+    .guide-info .sec {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+    .guide-sub {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+    .pouch .card {
+      position: relative;
+      z-index: 1;
+      margin: 0 auto;
+      animation: slideout 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+    .card svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      border: 2px solid var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
+    }
+    .pfront {
+      position: relative;
+      z-index: 2;
+      margin: 0.75rem -0.9rem 0;
+      padding: 1.15rem 1.3rem 1.3rem;
+      background: var(--kraft);
+      border-top: 2.5px solid var(--ink);
+      border-radius: 0 0 4px 4px;
+    }
+    @keyframes slideout {
+      from { transform: translateY(3.5rem) rotate(-2deg); opacity: 0; }
+      to { transform: none; opacity: 1; }
+    }
+    .res-desc {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.84;
+      color: var(--ink);
+    }
+
+    /* 旅人署名蓋印列 */
+    .stamp-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.15rem;
+      padding: 0.7rem 0.9rem;
+      background: var(--surface);
+      border: 1.5px solid var(--tra-blue);
+      border-radius: 4px;
+    }
+    .stamp-bar label {
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--tra-blue);
+    }
+    .stamp-bar input {
+      font-family: var(--font-ui);
+      font-size: 0.92rem;
+      padding: 0.36rem 0.7rem;
+      width: 9.5rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      background: #FFFDF8;
+      color: var(--ink);
+    }
+    .stamp-bar button {
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.38rem 0.9rem;
+      background: var(--tra-blue);
+      color: #FFF9EE;
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .stamp-bar button:hover { background: var(--tra-navy); }
+
+    .revealrow {
+      margin-top: 1rem;
+      text-align: center;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem 0.9rem;
+      margin-top: 1.25rem;
+    }
+    .actions .status-msg {
+      width: 100%;
+      text-align: center;
+      font-family: var(--font-ui);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--tra-orange-deep);
+    }
+    .panel {
+      margin-top: 1.65rem;
+      padding: 1.25rem 1.2rem;
+      background: var(--surface);
+      border: 2px solid var(--tra-blue);
+      border-radius: 6px;
+      animation: rise 0.4s ease-out;
+    }
+    .sec {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: var(--tra-blue);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .sec::before {
+      content: "";
+      flex: none;
+      width: 0.6rem;
+      height: 0.6rem;
+      background: var(--tra-orange);
+      border: 1.5px solid var(--ink);
+      transform: rotate(45deg);
+    }
+    .guide-note { font-size: 1.15rem; }
+    .spots {
+      margin: 0.85rem 0 0;
+      padding: 0;
+      list-style: none;
+      border-top: 2px solid var(--tra-orange);
+    }
+    .spots li {
+      padding: 0.95rem 0;
+      border-bottom: 1.5px dashed rgba(29, 53, 87, 0.35);
+      display: grid;
+      gap: 0.3rem;
+    }
+    .spots li:last-child { border-bottom: 0; }
+    .spots h4 {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--tra-orange-deep);
+    }
+    .spots p {
+      color: var(--ink);
+      font-size: 0.96rem;
+      line-height: 1.78;
+    }
+    .fallback {
+      width: 100%;
+      margin-top: 0.75rem;
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      padding: 0.75rem;
+      background: #FFFDF8;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+    }
+    .again {
+      margin-top: 1.75rem;
+      text-align: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .qbox, .bridge p, .bridge .go, .panel, .train .sm, .pouch .card, .letterface, .win .ly { animation: none; }
+      .train, .jdone { transition: none; }
+      .pw.tilt { transform: none; }
+      #intro .trainrow { display: none; }
+      #intro .flyer { opacity: 1; transform: rotate(-4deg); animation: none !important; }
+      #intro .stage.landed:not(.opened) .tap,
+      #intro .stage.landed:not(.opened) .envsvg svg { animation: none; }
+    }
+
+    /* 頂部：台鐵舊式公文與乘車票規格欄 */
+    .tra-header {
+      background: var(--bg);
+      border-top: 4px solid var(--tra-blue);
+      border-bottom: 2px solid var(--tra-blue);
+      box-shadow: 0 2px 0 var(--tra-orange);
+      padding: 0.55rem max(16px, env(safe-area-inset-left, 0px));
+    }
+  </style>
+</head>
+<body>
+  <!-- SVG 手繪濾鏡庫（保留參考版本的手繪蠟筆顆粒描邊、標題筆觸與噴砂拓印質感） -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="crayon" x="-6%" y="-6%" width="112%" height="112%">
+        <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="5" result="w"/>
+        <feDisplacementMap in="SourceGraphic" in2="w" scale="4" result="d"/>
+        <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="g"/>
+        <feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8 -2.4" result="m"/>
+        <feComposite in="d" in2="m" operator="in"/>
+      </filter>
+      <filter id="crayonText" x="-3%" y="-8%" width="106%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="3" result="w"/>
+        <feDisplacementMap in="SourceGraphic" in2="w" scale="2.2" result="d"/>
+        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="g"/>
+        <feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -1.6" result="m"/>
+        <feComposite in="d" in2="m" operator="in"/>
+      </filter>
+      <filter id="wobble" x="-3%" y="-6%" width="106%" height="112%">
+        <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="4" result="w"/>
+        <feDisplacementMap in="SourceGraphic" in2="w" scale="3"/>
+      </filter>
+      <filter id="softp" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="6" result="w"/>
+        <feDisplacementMap in="SourceGraphic" in2="w" scale="2.5"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- 頂部：台鐵舊式公文與乘車票規格欄 -->
+  <header class="tra-header">
+    <div class="tra-header-inner">
+      <div class="tra-brand">
+        <!-- 標準台鐵局徽（工字軌雙環標誌） -->
+        <svg class="tra-emblem" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" fill="#FFFDF8"/>
+          <path d="M23 6.5 A27 27 0 1 0 41 6.5" fill="none" stroke="#1D3557" stroke-width="5.5" stroke-linecap="butt"/>
+          <path d="M18 18 H46 V23.5 H35.5 V40.5 H46 V46 H18 V40.5 H28.5 V23.5 H18 Z" fill="#1D3557"/>
+        </svg>
+        <div class="tra-brand-text">
+          <span class="tra-brand-title">山線旅人檔案</span>
+          <span class="tra-brand-sub">舊山線踏查卷宗 ・ 苗栗三義至台中后里</span>
+        </div>
+      </div>
+      <div class="tra-ledger-meta" aria-label="舊山線區間與營運年代">
+        <span class="tra-ledger-line">舊山線正線</span>
+        <span class="tra-ledger-year">1908 — 1998</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ==================== 1. 開場 ==================== -->
+    <section id="intro" aria-labelledby="introTitle">
+      <div class="hero" id="heroArt"></div>
+      <div class="sky" id="skySrc">
+        <div class="rtitle">
+          <h1 class="rname" id="introTitle" tabindex="-1" data-focus aria-label="山線旅人檔案">
+            <span>山</span><span>線</span><span>旅</span><span>人</span><span>檔</span><span>案</span>
+          </h1>
+          <div class="rrail" aria-hidden="true"></div>
+          <p class="rsub" aria-hidden="true">舊山線　1908 – 1998</p>
+        </div>
+        <div class="gtext">
+          <p class="narr" id="g1" hidden>某天你收到一封沒有署名的信。</p>
+          <p class="narr" id="g2" hidden>信紙已經泛黃，裡面只有短短幾行字：</p>
+        </div>
+        <div class="pw tilt" id="letterBox" hidden tabindex="-1">
+          <div class="letter paper">
+            如果有一天，你來到這條鐵道，請替我看看那些留下來的東西。
+          </div>
+        </div>
+        <div id="afterOpen" hidden>
+          <p class="narr">信的尾端寫著一個地點。</p>
+          <p class="narr">你決定帶著這封信出發。</p>
+          <div class="intro-actions">
+            <button class="btn" id="start" type="button">帶著信出發</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 六站題目 ==================== -->
+    <section id="quiz" hidden aria-labelledby="qTitle">
+      <div class="poster-frame">
+        <div class="poster-top-bar">
+          <span class="poster-corner-tag"><span class="dot" aria-hidden="true">山</span> 舊山線踏查筆記</span>
+          <span class="poster-corner-tag">苗栗三義 ⇄ 台中后里</span>
+        </div>
+
+        <div class="journey" id="progress" aria-hidden="true">
+          <div class="jrail">
+            <span class="jline"></span>
+            <span class="jdone" id="jdone"></span>
+            <span class="jdots" id="jdots"></span>
+            <!-- 迷你 E407 電力機車進度車頭（依附圖重繪：車頭朝右、雙前燈、白V塗裝、黑黃排障器） -->
+            <div class="train" id="train">
+              <svg viewBox="0 0 88 52" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="#24211E" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round">
+                  <!-- 後方升起集電弓 -->
+                  <polyline points="20,14 14,8 26,3 38,8 32,14"/>
+                  <line x1="18" y1="3" x2="34" y2="3" stroke-width="2"/>
+                  <!-- 車頂電阻格柵 -->
+                  <rect x="38" y="10" width="20" height="4" rx="1" fill="#8C857B"/>
+                </g>
+                <circle class="sm" cx="26" cy="3" r="3"/>
+                <circle class="sm" cx="26" cy="3" r="3"/>
+                <!-- 車體上半乳白 + 下半橘紅 -->
+                <rect x="6" y="14" width="72" height="12" rx="3" fill="#FBF4E4" stroke="#24211E" stroke-width="2"/>
+                <rect x="6" y="25" width="72" height="16" rx="2" fill="#D95B16" stroke="#24211E" stroke-width="2"/>
+                <!-- 車頭正面小透視面（朝右） -->
+                <rect x="64" y="14" width="14" height="27" rx="2" fill="#FBF4E4" stroke="#24211E" stroke-width="1.8"/>
+                <rect x="64" y="25" width="14" height="16" fill="#D95B16" stroke="#24211E" stroke-width="1.8"/>
+                <!-- 車頂雙頭燈 -->
+                <rect x="68" y="11" width="6" height="4" rx="1" fill="#FFF7D6" stroke="#24211E" stroke-width="1.4"/>
+                <!-- 正面雙前窗與白色 V 字領帶 -->
+                <rect x="66" y="17" width="4.5" height="6" rx="1" fill="#2A323D"/>
+                <rect x="72" y="17" width="4.5" height="6" rx="1" fill="#2A323D"/>
+                <polyline points="64.5,27 71,34 77.5,27" fill="none" stroke="#FBF4E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- 側面通風百葉 -->
+                <rect x="24" y="17" width="26" height="10" rx="1.5" fill="#EFE4CC" stroke="#24211E" stroke-width="1.4"/>
+                <!-- 右側車頭黑黃斜紋排障器 -->
+                <polygon points="64,39 78,39 81,46 64,46" fill="#E5A91A" stroke="#24211E" stroke-width="1.6"/>
+                <line x1="68" y1="39" x2="66" y2="46" stroke="#24211E" stroke-width="2"/>
+                <line x1="74" y1="39" x2="72" y2="46" stroke="#24211E" stroke-width="2"/>
+                <!-- 底盤與車輪 -->
+                <rect x="8" y="41" width="56" height="3.5" fill="#24211E"/>
+                <circle cx="18" cy="46" r="4.5" fill="#24211E"/><circle cx="18" cy="46" r="1.6" fill="#FBF4E4"/>
+                <circle cx="31" cy="46" r="4.5" fill="#24211E"/><circle cx="31" cy="46" r="1.6" fill="#FBF4E4"/>
+                <circle cx="52" cy="46" r="4.5" fill="#24211E"/><circle cx="52" cy="46" r="1.6" fill="#FBF4E4"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="qhead">
+          <span class="seal" id="stopNo"></span>
+          <div class="stop-meta">
+            <span class="stop-km" id="stopKm"></span>
+            <span class="stopname" id="stopName"></span>
+          </div>
+        </div>
+
+        <div class="qbox" id="qbox"></div>
+        <div class="quiznav">
+          <button class="linkbtn" id="back" type="button">回上一站</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 過渡頁 ==================== -->
+    <section id="bridge" hidden aria-label="過渡頁面">
+      <div class="bscene">
+        <div class="carriage-header" aria-hidden="true">
+          <span>莒光號客車 ・ 窗外山景</span>
+          <span>三義 ⇄ 后里區間</span>
+        </div>
+        <div class="win" aria-hidden="true">
+          <i class="ly l1"></i>
+          <i class="ly l2"></i>
+          <i class="ly l3"></i>
+          <i class="ground"></i>
+          <i class="mull"></i>
+        </div>
+
+        <!-- 過渡頁插畫點綴：復興號有色.png（無圖時自動呈現向量復興號列車） -->
+        <div class="bridge-art-wrap" aria-hidden="true">
+          <div class="bridge-art-frame" id="bridgeFuxingBox"></div>
+          <div class="bridge-art-cap">舊山線記憶列車 ・ 駛向時間深處</div>
+        </div>
+
+        <div class="bridge">
+          <p class="b1" tabindex="-1" data-focus>你剛才走過的——</p>
+          <p class="b2">橫跨山谷的舊鐵橋、靜止的老車站、被草木包圍的鐵軌。</p>
+          <p class="b3">它們都不是虛構的場景。</p>
+          <p class="b4">這條跨越苗栗三義與台中后里，自 1908 年全線通車、直到 1998 年才停駛的百年鐵道，真實存在於台灣山林之間——它的名字，叫做<span class="stampname" aria-label="舊山線"><i aria-hidden="true">舊</i><i aria-hidden="true">山</i><i aria-hidden="true">線</i></span>。</p>
+          <p class="b5">剛才的每一個選擇，都已經替你寫下專屬的旅人檔案。</p>
+          <p class="b6">而寫下這封信的人，也正在山線的另一端等你。</p>
+          <button class="btn go" id="seeResult" type="button">查看我的旅人檔案</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 結果頁 ==================== -->
+    <section id="result" hidden aria-labelledby="resName">
+      <div class="rscene" aria-hidden="true">
+        <i class="m1"></i>
+        <i class="m2"></i>
+        <i class="gnd"></i>
+      </div>
+      <div class="rin">
+        <p class="res-label">
+          <span class="seal" style="font-size:.82rem;padding:.35rem .3rem" aria-hidden="true">檔案</span>
+          <span>你的山線旅人檔案</span>
+        </p>
+        <h2 id="resName" class="sr" tabindex="-1" data-focus></h2>
+
+        <!-- 未拆封檔案袋 -->
+        <div class="sealed" id="sealed">
+          <button class="unseal" id="unseal" type="button">
+            <span class="closed" aria-hidden="true"><span class="seal">拆封</span></span>
+            <span class="t">你的旅人檔案已經封好</span>
+            <span class="s">點一下，拆開牛皮紙檔案袋</span>
+          </button>
+        </div>
+
+        <!-- 已拆封檔案袋 -->
+        <div id="opened" hidden>
+          <div class="pouch">
+            <div class="pouch-back">
+              <div class="flip" id="flip">
+                <div class="card" id="card"></div>
+                <div class="letterface" id="letterFace" hidden>
+                  <div class="guide-profile">
+                    <div class="guide-avatar" id="resGuideAvatar"></div>
+                    <div class="guide-info">
+                      <span class="guide-badge">寫信人揭曉 ・ 故事引路人</span>
+                      <h3 class="sec" id="resGuide"></h3>
+                      <p class="guide-sub" id="resGuideSub"></p>
+                    </div>
+                  </div>
+                  <div class="pw"><div class="guide-note paper" id="resLetter"></div></div>
+                </div>
+              </div>
+              <div class="pfront">
+                <p class="res-desc" id="resDesc"></p>
+                <div class="revealrow">
+                  <button class="btn secondary" id="openLetter" type="button" aria-expanded="false" aria-controls="flip">
+                    <span id="envT">揭開寫信人回信</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 旅人署名蓋印 -->
+          <div class="stamp-bar" id="stampBar">
+            <label for="travelerInput">印上旅人署名：</label>
+            <input id="travelerInput" type="text" maxlength="10" placeholder="輸入你的名字">
+            <button id="applyNameBtn" type="button">蓋印</button>
+          </div>
+
+          <div class="actions">
+            <button class="btn" id="saveBtn" type="button">儲存檔案卡 (PNG)</button>
+            <button class="btn ghost" id="inviteBtn" type="button">邀請旅伴一起測</button>
+            <span class="status-msg" id="msg" role="status"></span>
+            <textarea class="fallback" id="fallback" rows="4" readonly hidden aria-label="邀請文字"></textarea>
+          </div>
+
+          <div class="panel" id="letterPanel" hidden>
+            <h3 class="sec">引路人推薦的舊山線探索景點</h3>
+            <ul class="spots" id="resSpots"></ul>
+          </div>
+
+          <div class="again">
+            <button class="btn ghost" id="again" type="button">重新出發</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var ORDER = ['eng', 'time', 'folk', 'view'];
+      var WEIGHT = [1, 1, 1, 1, 1, 1.5];
+      var SITE = window.location.href;
+
+      /* =====================================================================
+         手繪透明背景插圖設定區（與 PNG 檔名對應）
+         - 若同目錄下放置對應圖片檔，網頁會自動預載並套用於開場、過渡頁與結果檔案卡；
+         - 若環境尚未放入圖片檔（或載入失敗），會自動無縫切換為內建向量插畫備援方便預覽！
+         ===================================================================== */
+      var CUSTOM_ART = {
+        bridge:  '斷橋有色.png',      // 結果卡：構造與時間的凝視者 (eng)
+        station: '勝興車站有色.png',  // 開場右後方山坡點綴
+        track:   '鐵軌有色.png',      // 結果卡：傷痕與記憶的傾聽者 (time)
+        street:  '老街有色.png',      // 結果卡：聚落與日常的觀察者 (folk)
+        fuxing:  '復興號有色.png',    // 過渡頁插畫點綴
+        train:   '火車有色.png'       // 結果卡：風景與新生的漫遊者 (view)
+      };
+
+      /* 四位故事引路人去背角色插畫設定（無圖時自動呈現手繪蠟筆人物頭像備援） */
+      var GUIDE_ART = {
+        eng:  '昔日築路工人_去背.png',
+        time: '地震見證者_去背.png',
+        folk: '過去車站站務人員_去背.png',
+        view: '當代文化導覽者_去背.png'
+      };
+
+      /* 儲存已轉為 DataURL 的圖片（確保結果卡 SVG 可順利匯出高清 PNG 不受跨域限制） */
+      var LOADED_DATA_URL = {};
+
+      var TYPES = {
+        eng: {
+          name: '構造與時間的凝視者',
+          en: 'THE WATCHER OF STRUCTURE & TIME',
+          artKey: 'bridge',
+          tags: ['看懂工法', '結構視角', '耐心推敲'],
+          partner: 'view',
+          pair: '一個看懂百年工法，一個捕捉當下光影',
+          desc: '當多數人只為山谷的遼闊駐足時，你的目光沿著橋墩、鐵軌接縫延伸，試著理解鐵路當年是如何抗衡地勢，又如何能走過一整個世紀。',
+          guide: '昔日築路工人（寫信人）',
+          guideSub: '1900s 縱貫線山線開鑿與磚拱橋造橋工班',
+          letter: [
+            '那封沒有署名的信，是我留下的。原本還擔心，現在已經沒什麼人會為了幾座老橋墩和舊軌道特地走這一趟，沒想到你不只來了，還一路仔細看過那些鋼架、裂縫與路基。',
+            '1900 年代初期，台灣西部縱貫鐵路南北兩頭幾乎都要接通了，偏偏卡在三義到后里這十幾公里——山壁太陡、溪谷太深。那時候沒有現代的大型鑽掘機，山裡的磚造隧道，全是我們靠著一錘一斧加上炸藥，在潮濕漆黑的山腹裡一寸寸硬掏出來的；打通之後，洞口門額上刻著的『開天』二字，記的就是我們終於鑿穿山嶺的時刻。',
+            '至於那座後來被稱作龍騰斷橋的魚藤坪橋，是在 1907 年蓋的。當年完全沒用鋼筋，靠的是燒得紮實的紅磚與灰漿層層砌出拱形結構，用純粹的力學把整列火車的重量穩穩導進地底。就算後來挨了大地震斷裂，你看今天留下的幾座橋墩——風吹雨打超過一百年，磚層還是筆直站著。你今天替我親眼確認了當年那群工人的手藝還撐在山谷裡，我這封信，也算沒有白寄了。'
+          ],
+          spots: [
+            { n: '勝興車站木造站房與二號隧道北口', d: '走進車站先別急著拍照，抬頭細看無須一根鐵釘的木構卡榫與屋架，再到月台旁尋找刻著「海拔 402.326 公尺」的木柱，親身站上西部縱貫線的最高點；接著順著步道散步至鄰近的二號隧道北口，在圍欄外仰望洞口上方當年的「開天」石刻，感受克服險峻山勢的工程極限。' },
+            { n: '龍騰斷橋（北斷橋）與魚藤坪鐵橋', d: '近距離觀察 1907 年無鋼筋磚造拱橋結構，再將視線移向一旁 1938 年完工的鋼板樑「魚藤坪鐵橋」，在同一個山谷裡對照兩個世代的造橋技術演進。' },
+            { n: '大安溪花樑鋼橋（近泰安舊站）', d: '在泰安舊站月台尾端或堤防旁觀賞橫跨苗栗與台中交界的下承式鋼桁架鐵橋，感受當年工程師為征服溪谷與洪水而架設的巨型鋼構力學。' }
+          ]
+        },
+        time: {
+          name: '傷痕與記憶的傾聽者',
+          en: 'THE LISTENER TO SCARS & MEMORY',
+          artKey: 'track',
+          tags: ['痕跡閱讀', '記憶守護', '安靜凝視'],
+          partner: 'folk',
+          pair: '一個讀出傷痕的重量，一個記下日子的溫度',
+          desc: '你能敏銳察覺鐵道鏽蝕、裂縫與修補背後的重量。對你而言，這些是這片土地曾經歷劇變、等待被人聽見的證據。',
+          guide: '地震見證者（寫信人）',
+          guideSub: '1935 關刀山大地震與山城鐵道修復親歷者',
+          letter: [
+            '謝謝你真的帶著我的信走進來，而且願意在那些鏽跡與裂痕前停下腳步。信裡我只敢寫『請替我看看那些留下來的東西』，其實心裡一直怕著——有一天大家走過這條鐵道，只記得斷橋很美，卻再也沒人知道那個缺口是怎麼來的。',
+            '那天原本只是個再尋常不過的清晨。1935 年 4 月 21 日早上六點零二分，地底突然傳來巨響，整座山谷劇烈搖晃起來。規模 7.1 的關刀山大地震，短短幾十秒就把山城無數土埆厝震成瓦礫，這條天天往返的鐵路也瞬間癱瘓——隧道坍塌、鐵軌扭曲，龍騰斷橋更是嚴重龜裂錯位，從此無法再通行。',
+            '後來人們耗費三年，才在舊橋西邊約八十公尺處另築新的魚藤坪鐵橋，讓火車重新跑進山裡，卻把震毀的舊橋墩留在原地。沒想到六十多年後，1999 年 9 月 21 日的九二一大地震，又狠狠把北側第四號橋墩的上半截再次震斷。',
+            '謝謝你沒有只是匆匆路過——只要還有人願意傾聽這些沉默的傷痕，土地曾承受過的痛，就不會被時間輕易抹去。'
+          ],
+          spots: [
+            { n: '龍騰北斷橋與魚藤坪鐵橋', d: '在北斷橋抬頭細看歷經 1935 年關刀山地震與 1999 年九二一大地震兩度震斷的第四號橋墩，同時望向西側的魚藤坪鐵橋，在散落的巨大磚塊之間凝視災變定格的瞬間。' },
+            { n: '泰安舊站與「台中線震災復興紀念碑」', d: '造訪泰安舊站旁，1938 年設立的紀念碑，碑文一筆一畫記下了 1935 年大地震的重創，以及後續三年艱苦重建的歷史。' }
+          ]
+        },
+        folk: {
+          name: '聚落與日常的觀察者',
+          en: 'THE OBSERVER OF VILLAGE & DAILY LIFE',
+          artKey: 'street',
+          tags: ['生活溫度', '人情觀察', '慢步閒談'],
+          partner: 'time',
+          pair: '一個讀出傷痕的重量，一個記下日子的溫度',
+          desc: '比起鐵道，你更在乎曾經在這裡生活的人。一扇拉下多年的售票窗、一間還開著門的老雜貨店，或布告欄上一張沒寫名字的合照，都能讓你聽見山城裡曾經往來、等待與道別的真實溫度。',
+          guide: '過去車站站務人員（寫信人）',
+          guideSub: '十六份（勝興）站務與電氣路牌閉塞操作員',
+          letter: [
+            '沒想到一封沒留名字的信，真的把你帶進了這座山城。這封信，是我寄出去的。',
+            '你走進的那座老站叫做勝興車站，但我們老一輩都習慣叫它『十六份』。它 1907 年剛設站時，原本只是讓火車會車、加掛輔助機車頭爬坡的信號場，直到 1930 年才開始辦理客運，1958 年更名為勝興。',
+            '以前當班可沒有電腦自動號誌，全得靠我們親手扳動轉轍器、操作電氣路牌閉塞器，站在月台邊準準接過司機拋下的通票套環，才能確保單線山谷裡兩頭的列車平安錯身。',
+            '那時的山城比你今天看到的熱鬧得多。天剛亮，月台邊就擠滿挑著木炭、香茅油與農產準備外運的鄉親，還有趕著搭車到苗栗或豐原念書的學生；火車一鑽進隧道，煤煙灌進車廂，整排乘客手忙腳亂拉上木窗的聲響，我至今都忘不了。',
+            '直到 1998 年 9 月 23 日最後一班列車緩緩駛離月台，隔日新山線正式接棒通車，這座車站的廣播才真正停了下來。謝謝你替我再走了一遍這座山城的日常。'
+          ],
+          spots: [
+            { n: '勝興車站與舊站長宿舍群', d: '從昔日售票口、月台號誌裝置一路走進一旁的木造舊宿舍與十六份老街，重新拼湊出當時居民的生活動線。' },
+            { n: '泰安舊站與泰安老街', d: '走訪這座少見的「站房低於鐵道」老站，穿過地下道想像昔日居民步上高架月台搭車的日常畫面，再前往緊鄰車站的寧靜老街慢步。' },
+            { n: '魚藤坪聚落（龍騰斷橋周邊）', d: '離開主要拍照平台，前往龍騰斷橋周邊的魚藤坪聚落巷弄與在地小店，觀察山城生活風景。' }
+          ]
+        },
+        view: {
+          name: '風景與新生的漫遊者',
+          en: 'THE WANDERER OF LANDSCAPE & RENEWAL',
+          artKey: 'train',
+          tags: ['光影捕捉', '風景感受', '新生視角'],
+          partner: 'eng',
+          pair: '一個看懂百年工法，一個捕捉當下光影',
+          desc: '你欣賞草木、光影，與後輩是如何重新接手這片空間，讓百年老路長出截然不同的呼吸與生命力。',
+          guide: '當代文化導覽者（寫信人）',
+          guideSub: '舊山線文史踏查與鐵道再生計畫引路人',
+          letter: [
+            '看來這封信真的送到對的人手裡了。你好，寫信的人就是我，這張信紙是我刻意用老車站留下的舊紙寫的，我現在依舊在這條山線上，陪著不同的旅人重新認識它。',
+            '1998 年舊山線停駛以後，好多人曾經擔心，這段百年鐵道就要這樣荒廢。還好在地居民與鐵道文化保存者一直沒有放手：2010 年老蒸汽火車 CK124 曾短暫復駛，讓久違的鳴笛重新震動山谷；2019 年正式上路的『舊山線鐵道自行車（Rail Bike）』，更讓這條老鐵路用一種全新的節奏活了回來。',
+            '以前滿是煤煙的二號隧道，如今被光影點亮；地震留下的龍騰南斷橋，讓老榕樹根緊緊抱住紅磚，成為了時間與自然合作完成的作品；到了四、五月，山谷還會下起雪白的桐花雨。舊鐵道並沒有被困在過去，它只是卸下了沉重的運輸任務，把最美的風景留給今天願意來的你。'
+          ],
+          spots: [
+            { n: '舊山線鐵道自行車（A 路線／C 路線）', d: '想看百年磚壁與當代投影交織，可選 A 路線穿梭「二號隧道（開天隧道）光影走廊」；想從高空俯瞰山谷，則推薦 C 路線騎過魚藤坪鐵橋、連穿三至六號隧道群，遠眺鯉魚潭水庫與內社川鐵橋。' },
+            { n: '勝興老屋再生空間與挑柴古道', d: '在勝興周邊走進由老屋改建的茶坊或咖啡館，感受老空間的新生樣貌，再順著昔日山城小徑「挑柴古道」漫步山林；若逢四、五月造訪，還能遇見滿山飄落的雪白桐花雨。' }
+          ]
+        }
+      };
+
+      var CN = ['一', '二', '三', '四', '五', '六'];
+      var STOPS = ['舊鐵橋', '老車站', '舊鐵道', '小聚落', '布告欄', '日落時分'];
+      var KMS = ['KM 012.4 ・ 魚藤坪溪谷', 'KM 009.8 ・ 十六份高點', 'KM 011.2 ・ 山林舊軌', 'KM 014.6 ・ 山城聚落', 'KM 015.0 ・ 站前公佈欄', 'KM 016.8 ・ 夕照山線'];
+
+      var Q = [
+        {
+          scene: '跟著信中地址，你來到一座橫跨山谷的舊鐵橋。橋身靜靜地立在山谷之間，陽光從鋼架的縫隙落下。',
+          ask: '如果是你，會先怎麼做？',
+          opts: [
+            { t: 'eng',  s: '目光順著鋼架與橋墩的接縫延伸，在心裡估算它當年怎麼撐起一整列火車的重量。' },
+            { t: 'view', s: '退後幾步找個好角度，等微風吹過山谷，靜靜看著光影在橋身與綠意間移動。' },
+            { t: 'time', s: '停在一處鏽蝕的鐵件前，伸手輕觸凹凸不平的表面，感受時間留下的粗礪。' },
+            { t: 'folk', s: '順著橋下延伸進山坡的小路望去，想像當年住在橋邊的人們，每天聽著火車經過是什麼光景。' }
+          ]
+        },
+        {
+          scene: '離開鐵橋，你在附近發現了一座老車站。你走進去發現裡頭沒有旅客，售票窗口也早已停止服務。',
+          ask: '此刻，最先吸引你的是？',
+          opts: [
+            { t: 'folk', s: '空蕩蕩的售票窗口——站在前面，彷彿還能聽見零錢敲在木桌上的聲音，和趕車時此起彼落的交談。' },
+            { t: 'time', s: '牆上停擺的時鐘——忍不住想著，這裡最後一天運作時，留下來的人是什麼心情。' },
+            { t: 'eng',  s: '頭頂上沒有一根鐵釘的木造屋樑與卡榫——驚訝這座老房子歷經這麼多年，依然穩固。' },
+            { t: 'view', s: '檢票口外向山林延伸的鐵軌——突然冒出一個念頭：如果今天還有發車，它會帶我去哪裡？' }
+          ]
+        },
+        {
+          scene: '離開車站後，你沿著舊鐵道路線繼續前進。曾經平整的軌道，如今被植物慢慢包圍。有些地方還看得見鐵軌，有些地方則已經與周圍的土地融為一體。',
+          ask: '面對眼前的景象，你最想做的是？',
+          opts: [
+            { t: 'eng',  s: '順著彎道一路往前走，留意軌道如何貼合著陡峭山勢轉彎、爬坡。' },
+            { t: 'folk', s: '留意軌道旁被踩出的一條淺淺泥土小徑，想知道附近居民現在還會不會經過這裡。' },
+            { t: 'view', s: '放慢腳步深吸一口草木的氣息，看看周圍的植物與山林。' },
+            { t: 'time', s: '蹲下來撥開雜草，細看枕木與鐵軌上的裂痕與修補處。' }
+          ]
+        },
+        {
+          scene: '午後，你來到鐵道附近的一處小聚落。路邊有一間雜貨店。',
+          ask: '如果你能和店主人聊一會兒，你最想問他什麼？',
+          opts: [
+            { t: 'folk', s: '「以前火車經過的時候，附近的生活是什麼樣子？大家都會搭火車去哪裡？」' },
+            { t: 'time', s: '「這附近有沒有發生過什麼讓你一直記得的事？」' },
+            { t: 'view', s: '「現在的聚落和以前相比，有哪些不一樣？你覺得未來這裡還能有什麼新的發展？」' },
+            { t: 'eng',  s: '「以前的鐵道是怎麼建成的？這麼複雜的山區，當年是怎麼把鐵路修進來的？」' }
+          ]
+        },
+        {
+          scene: '在聚落的一個布告欄中，你看見了一張老照片。照片裡有幾個人站在月台旁，背景是你今天去過的那座車站。照片沒有標示日期，也沒有留下任何人的名字。',
+          ask: '你會把注意力放在哪裡？',
+          opts: [
+            { t: 'time', s: '觀察照片裡人們的眼神，直覺他們當時正準備面對一場告別，或某段剛挺過去的日子。' },
+            { t: 'eng',  s: '把臉湊近照片，比對背景裡當年的月台屋簷與鐵軌細節，和自己剛才看到的模樣有哪裡不同。' },
+            { t: 'folk', s: '視線落在人們的服裝、畫面邊緣的提袋與角落招牌，試著從細節推敲當時的生活環境。' },
+            { t: 'view', s: '拿出手機把照片拍下來，打算回程時找回同一個角度，看看同一個畫面如今是甚麼模樣。' }
+          ]
+        },
+        {
+          scene: '天色漸暗，你準備離開。你再次拿出那封一路帶在身上的信，才發現信紙背面還有一段先前沒有注意到的文字。',
+          quote: '我不知道，現在還有多少人記得這裡。如果這趟路走到最後，你只能帶走一段回憶，你會選擇記住什麼？',
+          after: '你望向遠處的山線，心裡開始思考。',
+          opts: [
+            { t: 'view', s: '陽光穿過樹影灑在舊軌道上的片刻' },
+            { t: 'folk', s: '巷弄裡流動的煙火氣' },
+            { t: 'eng',  s: '橫跨山谷的前人工藝' },
+            { t: 'time', s: '留在磚石與軌道上的裂痕' }
+          ]
+        }
+      ];
+
+      var SERIF = "'Noto Serif TC','Songti TC','PMingLiU',serif";
+      var SANS  = "'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+      var LAT   = "'Playfair Display','Noto Serif TC',Georgia,serif";
+
+      function esc(t) {
+        return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+      }
+
+      /* =====================================================================
+         預載自訂手繪 PNG 並轉為 DataURL（若有圖片則用於結果卡/開場/過渡頁，無圖則自動使用向量備援）
+         ===================================================================== */
+      function preloadCustomArt() {
+        Object.keys(CUSTOM_ART).forEach(function (k) {
+          var src = CUSTOM_ART[k];
+          if (!src) return;
+          var img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = function () {
+            try {
+              var c = document.createElement('canvas');
+              c.width = img.naturalWidth || img.width;
+              c.height = img.naturalHeight || img.height;
+              c.getContext('2d').drawImage(img, 0, 0);
+              LOADED_DATA_URL[k] = c.toDataURL('image/png');
+            } catch (e) {
+              LOADED_DATA_URL[k] = src;
+            }
+            if (cur && cur.key) {
+              document.getElementById('card').innerHTML = cardSVG(cur.key, travelerName);
+            }
+          };
+          img.onerror = function () {
+            /* 找不到圖片時保持為 undefined，系統將自動顯示向量插畫備援 */
+          };
+          img.src = src;
+        });
+      }
+
+      /* 向量插畫備援：開場勝興車站（手繪蠟筆筆觸，對應 勝興車站有色.png） */
+      function fallbackStationSVG() {
+        return '<svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+          '<g filter="url(#crayon)" stroke="#24211E" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">' +
+            '<polygon points="16,66 130,14 244,66" fill="#7D6B5D"/>' +
+            '<line x1="40" y1="56" x2="220" y2="56" stroke-width="2.4"/>' +
+            '<rect x="34" y="66" width="192" height="58" fill="#FBF6EA"/>' +
+            '<line x1="20" y1="66" x2="20" y2="124"/>' +
+            '<line x1="240" y1="66" x2="240" y2="124"/>' +
+            '<rect x="56" y="80" width="32" height="24" fill="#EFE4CC" stroke-width="2.6"/>' +
+            '<rect x="114" y="80" width="32" height="44" fill="#DFC9A2" stroke-width="2.6"/>' +
+            '<rect x="172" y="80" width="32" height="24" fill="#EFE4CC" stroke-width="2.6"/>' +
+            '<polygon points="104,124 156,124 168,144 92,144" fill="#CFC4B2" stroke-width="2.6"/>' +
+            '<rect x="8" y="142" width="244" height="6" fill="#7A5638" stroke-width="2.4"/>' +
+          '</g>' +
+        '</svg>';
+      }
+
+      /* 向量插畫備援：過渡頁復興號列車（手繪蠟筆筆觸，對應 復興號有色.png） */
+      function fallbackFuxingSVG() {
+        return '<svg viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+          '<g transform="rotate(-14 180 60)" filter="url(#crayon)" stroke="#24211E" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">' +
+            '<rect x="18" y="34" width="102" height="46" rx="6" fill="#FBF4E4"/>' +
+            '<rect x="18" y="62" width="102" height="18" fill="#2A6F97" stroke-width="2.8"/>' +
+            '<rect x="28" y="42" width="22" height="14" rx="2" fill="#2A323D" stroke-width="2"/>' +
+            '<rect x="58" y="42" width="22" height="14" rx="2" fill="#2A323D" stroke-width="2"/>' +
+            '<rect x="88" y="42" width="22" height="14" rx="2" fill="#2A323D" stroke-width="2"/>' +
+            '<rect x="126" y="34" width="104" height="46" rx="6" fill="#FBF4E4"/>' +
+            '<rect x="126" y="62" width="104" height="18" fill="#2A6F97" stroke-width="2.8"/>' +
+            '<rect x="136" y="42" width="22" height="14" rx="2" fill="#2A323D" stroke-width="2"/>' +
+            '<rect x="166" y="42" width="22" height="14" rx="2" fill="#2A323D" stroke-width="2"/>' +
+            '<rect x="196" y="42" width="22" height="14" rx="2" fill="#2A323D" stroke-width="2"/>' +
+            '<rect x="236" y="34" width="104" height="46" rx="6" fill="#FBF4E4"/>' +
+            '<rect x="236" y="62" width="104" height="18" fill="#2A6F97" stroke-width="2.8"/>' +
+            '<rect x="246" y="42" width="22" height="14" rx="2" fill="#2A323D" stroke-width="2"/>' +
+            '<rect x="276" y="42" width="22" height="14" rx="2" fill="#2A323D" stroke-width="2"/>' +
+            '<rect x="306" y="42" width="22" height="14" rx="2" fill="#2A323D" stroke-width="2"/>' +
+          '</g>' +
+        '</svg>';
+      }
+
+      /* 向量插畫備援：故事引路人手繪蠟筆肖像（對應四位引路人去背圖） */
+      function fallbackGuideSVG(key) {
+        var commonFace = '<circle cx="50" cy="48" r="18" fill="#F4D3B2"/>' +
+          '<circle cx="43" cy="46" r="2.2" fill="#24211E"/>' +
+          '<circle cx="57" cy="46" r="2.2" fill="#24211E"/>' +
+          '<path d="M 45 55 Q 50 58 55 55" fill="none" stroke-width="2.4"/>';
+        var inner = '';
+        if (key === 'eng') {
+          /* 昔日築路工人：竹編斗笠 + 土黃對襟工服 */
+          inner = '<path d="M 24 98 Q 24 68 50 68 Q 76 68 76 98 Z" fill="#D9A043"/>' +
+            '<line x1="50" y1="68" x2="50" y2="98" stroke-width="2.6"/>' +
+            commonFace +
+            '<polygon points="18,38 50,14 82,38" fill="#E3B968"/>' +
+            '<line x1="26" y1="32" x2="74" y2="32" stroke-width="2.2"/>';
+        } else if (key === 'time') {
+          /* 地震見證者：刺蝟短髮 + 左眼眼罩 + 灰藍上衣 */
+          inner = '<path d="M 24 98 Q 24 68 50 68 Q 76 68 76 98 Z" fill="#7D9B93"/>' +
+            commonFace +
+            '<path d="M 32 42 Q 34 24 50 24 Q 66 24 68 42 L 62 34 L 54 36 L 46 33 L 38 36 Z" fill="#3B2B20"/>' +
+            '<rect x="52" y="42" width="11" height="8" rx="3" fill="#3B2B20"/>' +
+            '<line x1="33" y1="43" x2="67" y2="46" stroke-width="2.2"/>';
+        } else if (key === 'folk') {
+          /* 過去車站站務人員：台鐵大盤帽 + 米白襯衫與領帶 */
+          inner = '<path d="M 22 98 Q 22 68 50 68 Q 78 68 78 98 Z" fill="#FBF4E4"/>' +
+            '<polygon points="47,70 53,70 55,96 45,96" fill="#7A766E" stroke-width="2.2"/>' +
+            commonFace +
+            '<ellipse cx="50" cy="28" rx="24" ry="10" fill="#4A4E54"/>' +
+            '<path d="M 30 33 Q 50 39 70 33" fill="none" stroke-width="4"/>' +
+            '<circle cx="50" cy="26" r="3.5" fill="#E5A91A" stroke-width="2"/>';
+        } else {
+          /* 當代文化導覽者：卡其遮陽帽 + 眼鏡 + 導覽背心與識別證 */
+          inner = '<path d="M 24 98 Q 24 68 50 68 Q 76 68 76 98 Z" fill="#C49A6C"/>' +
+            '<rect x="38" y="68" width="24" height="30" fill="#FBF4E4" stroke-width="2.4"/>' +
+            '<rect x="46" y="80" width="8" height="11" fill="#FFFDF8" stroke-width="2"/>' +
+            commonFace +
+            '<rect x="37" y="42" width="10" height="7" rx="2" fill="none" stroke-width="2"/>' +
+            '<rect x="53" y="42" width="10" height="7" rx="2" fill="none" stroke-width="2"/>' +
+            '<path d="M 20 34 Q 50 38 80 34 L 70 20 Q 50 14 30 20 Z" fill="#D6A962"/>';
+        }
+        return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+          '<g filter="url(#wobble)" stroke="#24211E" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">' + inner + '</g>' +
+        '</svg>';
+      }
+
+      /* 向量插畫備援：結果檔案卡中央拱形窗口插畫（保留手繪蠟筆描邊與噴砂顆粒質感） */
+      function fallbackCardArtSVG(key) {
+        var inner = '';
+        if (key === 'eng') {
+          /* 對應 斷橋有色.png：手繪蠟筆紅磚拱橋墩與白色補強環帶 */
+          inner = '<path d="M120 740 V450 Q165 445 190 520 V740 Z" fill="#C46233"/>' +
+            '<path d="M120 620 L190 612 L190 634 L120 642 Z" fill="#FBF4E4"/>' +
+            '<path d="M270 740 V435 Q360 430 430 510 V740 Z" fill="#C46233"/>' +
+            '<path d="M270 605 L430 595 L430 620 L270 630 Z" fill="#FBF4E4"/>' +
+            '<path d="M490 740 V455 Q555 450 600 525 V740 Z" fill="#C46233"/>' +
+            '<path d="M490 615 L600 608 L600 630 L490 638 Z" fill="#FBF4E4"/>' +
+            '<path d="M190 520 Q230 465 270 510" fill="none" stroke-width="6"/>' +
+            '<path d="M430 510 Q460 470 490 525" fill="none" stroke-width="6"/>';
+        } else if (key === 'time') {
+          /* 對應 鐵軌有色.png：手繪蠟筆透視舊枕木與鏽蝕雙軌 */
+          for (var i = 0; i < 11; i++) {
+            var y = 450 + i * 26;
+            var w = 130 + i * 26;
+            var h = 10 + i * 0.7;
+            inner += '<rect x="' + (360 - w / 2) + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#7A6558" stroke-width="3"/>';
+          }
+          inner += '<polygon points="295,445 312,445 245,740 218,740" fill="#8C4A2B"/>';
+          inner += '<polygon points="408,445 425,445 502,740 475,740" fill="#8C4A2B"/>';
+          inner += '<polygon points="350,445 370,445 382,740 338,740" fill="#A65E38"/>';
+        } else if (key === 'folk') {
+          /* 對應 老街有色.png：手繪蠟筆十六份老街磚造二層樓與騎樓 */
+          inner = '<polygon points="350,450 530,420 530,680 350,680" fill="#8C6E54"/>' +
+            '<rect x="372" y="472" width="136" height="44" fill="#A6B8B2"/>' +
+            '<rect x="372" y="532" width="136" height="44" fill="#A6B8B2"/>' +
+            '<polygon points="150,595 360,555 565,585 565,610 150,625" fill="#6E543E"/>' +
+            '<rect x="175" y="618" width="365" height="92" fill="#EFE4CC"/>' +
+            '<rect x="370" y="635" width="56" height="65" fill="#FFFDF8"/>' +
+            '<rect x="444" y="635" width="56" height="65" fill="#FFFDF8"/>' +
+            '<polygon points="120,710 580,710 595,738 105,738" fill="#D5C6AE"/>';
+        } else {
+          /* 對應 火車有色.png：手繪蠟筆紅色舊山線觀光小火車 */
+          inner = '<rect x="185" y="450" width="330" height="22" rx="4" fill="#FFFDF8"/>' +
+            '<line x1="210" y1="472" x2="210" y2="575" stroke-width="5"/>' +
+            '<line x1="490" y1="472" x2="490" y2="575" stroke-width="5"/>' +
+            '<rect x="355" y="515" width="46" height="42" rx="4" fill="#E5A91A"/>' +
+            '<rect x="425" y="525" width="46" height="42" rx="4" fill="#E5A91A"/>' +
+            '<rect x="205" y="575" width="295" height="115" rx="14" fill="#C63D22"/>' +
+            '<rect x="215" y="520" width="110" height="75" rx="12" fill="#4A453E"/>' +
+            '<rect x="235" y="492" width="34" height="32" fill="#4A453E"/>' +
+            '<circle cx="265" cy="615" r="44" fill="#B8D8EB"/>' +
+            '<rect x="195" y="685" width="315" height="24" rx="6" fill="#2A2826"/>';
+        }
+        return '<g filter="url(#cardCrayon)" stroke="#24211E" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round">' + inner + '</g>';
+      }
+
+      /* =====================================================================
+         結果檔案卡 SVG 繪製（支援使用者自訂手繪插畫與無圖自動蠟筆向量備援）
+         ===================================================================== */
+      function cardSVG(key, customName) {
+        var t = TYPES[key];
+        var p = TYPES[t.partner];
+        var idx = ORDER.indexOf(key);
+        var no = ('0' + (idx + 1)).slice(-2);
+        var parts = t.name.split('的');
+        var l1 = parts[0];
+        var l2 = '的' + parts[1];
+        var travelerLabel = customName && customName.trim() ? customName.trim() : '山線踏查旅人';
+        var artHref = LOADED_DATA_URL[t.artKey];
+
+        var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1060" width="720" height="1060" role="img" aria-label="山線旅人檔案卡：' + esc(t.name) + '">';
+        s += '<defs>';
+        s += '<clipPath id="archClipCard"><path d="M 110 735 L 110 535 A 250 185 0 0 1 610 535 L 610 735 Z"/></clipPath>';
+        s += '<filter id="cardCrayon" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="5" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="5" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8 -2.3" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>';
+        s += '<filter id="cardSpray" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12" result="b"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="3" result="n"/><feDisplacementMap in="b" in2="n" scale="48" xChannelSelector="R" yChannelSelector="G" result="d"/><feComponentTransfer in="d"><feFuncA type="linear" slope="2.2" intercept="-.3"/></feComponentTransfer></filter>';
+        s += '</defs>';
+
+        /* 1. 底紙 */
+        s += '<rect width="720" height="1060" fill="#FBF4E4"/>';
+
+        /* 2. 台鐵深藍雙層內切角海報外框 */
+        s += '<path d="M 38 22 L 682 22 A 22 22 0 0 0 704 44 L 704 1016 A 22 22 0 0 0 682 1038 L 38 1038 A 22 22 0 0 0 16 1016 L 16 44 A 22 22 0 0 0 38 22 Z" fill="none" stroke="#1D3557" stroke-width="7"/>';
+        s += '<path d="M 46 32 L 674 32 A 24 24 0 0 0 694 52 L 694 1008 A 24 24 0 0 0 674 1028 L 46 1028 A 24 24 0 0 0 26 1008 L 26 52 A 24 24 0 0 0 46 32 Z" fill="none" stroke="#D95B16" stroke-width="2.5"/>';
+
+        /* 3. 頂部標準台鐵局徽與拱形緞帶 */
+        s += '<circle cx="88" cy="86" r="32" fill="#FFFDF8"/>';
+        s += '<path d="M78.5 58 A29.5 29.5 0 1 0 97.5 58" fill="none" stroke="#1D3557" stroke-width="6" stroke-linecap="butt"/>';
+        s += '<path d="M73 71 H103 V77 H91.5 V95 H103 V101 H73 V95 H84.5 V77 H73 Z" fill="#1D3557"/>';
+
+        s += '<circle cx="632" cy="86" r="32" fill="#FFFDF8"/>';
+        s += '<path d="M622.5 58 A29.5 29.5 0 1 0 641.5 58" fill="none" stroke="#1D3557" stroke-width="6" stroke-linecap="butt"/>';
+        s += '<path d="M617 71 H647 V77 H635.5 V95 H647 V101 H617 V95 H628.5 V77 H617 Z" fill="#1D3557"/>';
+
+        s += '<path d="M 145 104 Q 360 54 575 104 L 563 144 Q 360 98 157 144 Z" fill="#D95B16" stroke="#1D3557" stroke-width="3.5"/>';
+        s += '<text x="362" y="109" text-anchor="middle" dominant-baseline="central" font-family="' + SERIF + '" font-size="25" font-weight="900" letter-spacing="4" fill="#FFF9EE">山線旅人檔案紀念</text>';
+
+        /* 4. 旅人署名與區間標示（框內完全置中） */
+        s += '<rect x="190" y="154" width="340" height="34" rx="4" fill="#F7EED8" stroke="#D95B16" stroke-width="2"/>';
+        s += '<text x="361" y="171" text-anchor="middle" dominant-baseline="central" font-family="' + SANS + '" font-size="16" font-weight="700" letter-spacing="2" fill="#B5430B">旅人｜' + esc(travelerLabel) + '</text>';
+        s += '<text x="361" y="206" text-anchor="middle" dominant-baseline="central" font-family="' + SANS + '" font-size="14" font-weight="700" letter-spacing="3" fill="#1D3557">三義 ⇄ 后里 ・ 舊山線踏查檔案 No.' + no + '</text>';
+
+        /* 5. 兩行大標（老台鐵重磅鉛字宋體） */
+        s += '<text x="362" y="280" text-anchor="middle" font-family="' + SERIF + '" font-size="66" font-weight="900" letter-spacing="4" fill="#1D3557">' + esc(l1) + '</text>';
+        s += '<text x="362" y="362" text-anchor="middle" font-family="' + SERIF + '" font-size="66" font-weight="900" letter-spacing="4" fill="#1D3557">' + esc(l2) + '</text>';
+
+        /* 6. 英文副標 + 雙線軌道裝飾 */
+        s += '<line x1="88" y1="396" x2="176" y2="396" stroke="#1D3557" stroke-width="2.5"/>';
+        s += '<line x1="544" y1="396" x2="632" y2="396" stroke="#1D3557" stroke-width="2.5"/>';
+        s += '<text x="362" y="396" text-anchor="middle" dominant-baseline="central" font-family="' + LAT + '" font-size="14.5" font-weight="700" letter-spacing="3.5" fill="#B5430B">' + esc(t.en) + '</text>';
+
+        /* 7. 中央拱形紀念窗口（內含橘紅噴砂底暈 + 自訂手繪插畫或手繪蠟筆向量備援） */
+        s += '<g clip-path="url(#archClipCard)">';
+        s += '<rect x="110" y="340" width="500" height="400" fill="#F2E4C8"/>';
+        s += '<circle cx="360" cy="565" r="190" fill="#E3976B" opacity="0.45" filter="url(#cardSpray)"/>';
+        if (artHref) {
+          s += '<image href="' + esc(artHref) + '" x="125" y="420" width="470" height="315" preserveAspectRatio="xMidYMax meet"/>';
+        } else {
+          s += fallbackCardArtSVG(key);
+        }
+        s += '</g>';
+        s += '<path d="M 110 735 L 110 535 A 250 185 0 0 1 610 535 L 610 735 Z" fill="none" stroke="#1D3557" stroke-width="5"/>';
+        s += '<path d="M 118 735 L 118 538 A 242 177 0 0 1 602 538 L 602 735" fill="none" stroke="#D95B16" stroke-width="2"/>';
+
+        /* 8. 三枚特質印章標籤（文字完全居中對齊） */
+        var tagW = 148;
+        var tagGap = 20;
+        var tagStartX = (720 - (tagW * 3 + tagGap * 2)) / 2;
+        for (var j = 0; j < 3; j++) {
+          var bx = tagStartX + j * (tagW + tagGap);
+          var cx = bx + tagW / 2;
+          s += '<rect x="' + bx + '" y="762" width="' + tagW + '" height="44" rx="4" fill="#FFFDF8" stroke="#1D3557" stroke-width="2.5"/>';
+          s += '<text x="' + (cx + 1) + '" y="784" text-anchor="middle" dominant-baseline="central" font-family="' + SANS + '" font-size="18" font-weight="700" letter-spacing="2" fill="#1D3557">' + esc(t.tags[j]) + '</text>';
+        }
+
+        /* 9. 最佳同行旅伴框（深藍底白字 + 莒光橘內框） */
+        s += '<rect x="64" y="832" width="592" height="126" rx="4" fill="#1D3557" stroke="#24211E" stroke-width="3"/>';
+        s += '<rect x="72" y="840" width="576" height="110" rx="2" fill="none" stroke="#D95B16" stroke-width="2"/>';
+        s += '<text x="362" y="876" text-anchor="middle" font-family="' + SERIF + '" font-size="23" font-weight="900" letter-spacing="2" fill="#FFF9EE">最佳同行旅伴：' + esc(p.name) + '</text>';
+        s += '<text x="361" y="918" text-anchor="middle" font-family="' + SANS + '" font-size="18" font-weight="500" letter-spacing="1" fill="#F2DEC0">' + esc(t.pair) + '</text>';
+
+        /* 10. 底部發行戳記 */
+        s += '<text x="362" y="998" text-anchor="middle" font-family="' + SANS + '" font-size="14" font-weight="700" letter-spacing="3" fill="#5C5245">臺灣舊山線鐵道文化踏查紀念 ・ 1908 — 1998</text>';
+        s += '</svg>';
+        return s;
+      }
+
+      /* =====================================================================
+         開場場景 HTML（E407 / E211 電力機車牽引莒光號雙層實心不透明手繪列車）
+         ===================================================================== */
+      var ENV_CLOSED = '<svg viewBox="0 0 110 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+        '<rect x="4" y="4" width="102" height="64" rx="5" fill="#FBF4E4" stroke="#24211E" stroke-width="3.2"/>' +
+        '<polyline points="4,4 55,41 106,4" fill="none" stroke="#24211E" stroke-width="3.2" stroke-linejoin="round"/>' +
+        '<line x1="4" y1="68" x2="36" y2="41" stroke="#24211E" stroke-width="2.4" opacity=".4"/>' +
+        '<line x1="106" y1="68" x2="74" y2="41" stroke="#24211E" stroke-width="2.4" opacity=".4"/>' +
+      '</svg>';
+
+      var ENV_OPENED = '<svg viewBox="0 0 110 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+        '<polygon points="4,24 55,2 106,24" fill="#DFC9A2" stroke="#24211E" stroke-width="3.2" stroke-linejoin="round"/>' +
+        '<rect x="4" y="24" width="102" height="44" rx="4" fill="#FBF4E4" stroke="#24211E" stroke-width="3.2"/>' +
+        '<rect x="16" y="12" width="78" height="24" rx="2" fill="#FFFDF8" stroke="#24211E" stroke-width="2.4"/>' +
+        '<polyline points="4,24 55,49 106,24" fill="none" stroke="#24211E" stroke-width="3" stroke-linejoin="round"/>' +
+      '</svg>';
+
+      function heroScene() {
+        return '<div class="stage" id="stage">' +
+          '<i class="m1"></i>' +
+          '<i class="m2"></i>' +
+          /* 架空電車線電桿與 KM 168 里程牌（手繪線條質感） */
+          '<div class="catenary-layer" aria-hidden="true">' +
+            '<svg viewBox="0 0 1200 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">' +
+              '<g stroke="#24211E" fill="none">' +
+                '<rect x="132" y="10" width="9" height="170" fill="#7A7267" stroke-width="2.5"/>' +
+                '<polygon points="141,24 235,24 235,31 141,38" fill="#9E9587" stroke-width="2"/>' +
+                '<line x1="141" y1="54" x2="215" y2="30" stroke-width="2.5"/>' +
+                '<line x1="230" y1="22" x2="230" y2="44" stroke-width="2.5"/>' +
+                '<rect x="640" y="10" width="9" height="170" fill="#7A7267" stroke-width="2.5"/>' +
+                '<polygon points="649,24 745,24 745,31 649,38" fill="#9E9587" stroke-width="2"/>' +
+                '<line x1="649" y1="54" x2="725" y2="30" stroke-width="2.5"/>' +
+                '<line x1="740" y1="22" x2="740" y2="44" stroke-width="2.5"/>' +
+                '<rect x="1090" y="10" width="9" height="170" fill="#7A7267" stroke-width="2.5"/>' +
+                '<polygon points="1099,24 1185,24 1185,31 1099,38" fill="#9E9587" stroke-width="2"/>' +
+                '<line x1="1099" y1="54" x2="1165" y2="30" stroke-width="2.5"/>' +
+                '<line x1="0" y1="42" x2="1200" y2="42" stroke="#24211E" stroke-width="2"/>' +
+                '<path d="M 0 24 Q 115 39 230 24 Q 485 40 740 24 Q 960 39 1180 24" stroke="#24211E" stroke-width="1.5"/>' +
+                '<line x1="80" y1="32" x2="80" y2="42" stroke-width="1.2"/>' +
+                '<line x1="160" y1="32" x2="160" y2="42" stroke-width="1.2"/>' +
+                '<line x1="340" y1="31" x2="340" y2="42" stroke-width="1.2"/>' +
+                '<line x1="485" y1="33" x2="485" y2="42" stroke-width="1.2"/>' +
+                '<line x1="620" y1="31" x2="620" y2="42" stroke-width="1.2"/>' +
+                '<line x1="880" y1="31" x2="880" y2="42" stroke-width="1.2"/>' +
+                '<line x1="1020" y1="31" x2="1020" y2="42" stroke-width="1.2"/>' +
+              '</g>' +
+              '<g transform="translate(888, 128)">' +
+                '<rect x="20" y="24" width="6" height="28" fill="#5C5245" stroke="#24211E" stroke-width="2"/>' +
+                '<rect x="0" y="0" width="46" height="26" rx="3" fill="#FFFDF8" stroke="#1D3557" stroke-width="2.8"/>' +
+                '<text x="23" y="13" text-anchor="middle" dominant-baseline="central" font-family="\'Noto Sans TC\',sans-serif" font-weight="700" font-size="14" fill="#1D3557">168</text>' +
+              '</g>' +
+            '</svg>' +
+          '</div>' +
+          /* 右後方山坡點綴：勝興車站手繪插畫（無圖時顯示向量備援） */
+          '<div class="intro-station-decor" id="introStationDecor" aria-hidden="true">' + fallbackStationSVG() + '</div>' +
+          '<i class="gnd"></i>' +
+          /* 依附圖（E407 / E211 牽引舊山線莒光號）重繪之 3/4 視角手繪蠟筆列車編組（車頭朝右行進） */
+          '<div class="trainrow" aria-hidden="true">' +
+            '<svg viewBox="0 0 1320 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+              '<defs>' +
+                '<g id="traTrainShapes" stroke="#24211E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">' +
+                  /* ===== 後段第二節莒光號客車（左起第一節，車輪與車頂高度已對齊機車頭） ===== */
+                  '<g transform="translate(24, 44)">' +
+                    /* 紅棕色拱形車頂 + 空調機箱 */
+                    '<path d="M 8 10 Q 205 -2 402 10 L 402 34 L 8 34 Z" fill="#9E4832"/>' +
+                    '<rect x="76" y="0" width="54" height="9" rx="3" fill="#B5A99A" stroke-width="2.6"/>' +
+                    '<rect x="272" y="0" width="54" height="9" rx="3" fill="#B5A99A" stroke-width="2.6"/>' +
+                    /* 莒光號經典上橘、中米白窗帶、下橘塗裝 */
+                    '<rect x="8" y="34" width="394" height="94" rx="4" fill="#D95B16"/>' +
+                    '<rect x="8" y="45" width="394" height="42" fill="#FBF4E4" stroke-width="2.6"/>' +
+                    /* 左端折疊車門 */
+                    '<rect x="18" y="42" width="28" height="82" rx="2" fill="#D95B16" stroke-width="2.8"/>' +
+                    '<rect x="23" y="49" width="18" height="26" rx="2" fill="#2A323D" stroke-width="2.2"/>' +
+                    /* 五扇客車車窗 */
+                    '<rect x="60" y="51" width="50" height="30" rx="4" fill="#2A323D" stroke-width="2.8"/>' +
+                    '<rect x="122" y="51" width="50" height="30" rx="4" fill="#2A323D" stroke-width="2.8"/>' +
+                    '<rect x="184" y="51" width="50" height="30" rx="4" fill="#2A323D" stroke-width="2.8"/>' +
+                    '<rect x="246" y="51" width="50" height="30" rx="4" fill="#2A323D" stroke-width="2.8"/>' +
+                    '<rect x="308" y="51" width="50" height="30" rx="4" fill="#2A323D" stroke-width="2.8"/>' +
+                    /* 右端折疊車門 */
+                    '<rect x="368" y="42" width="26" height="82" rx="2" fill="#D95B16" stroke-width="2.8"/>' +
+                    '<rect x="373" y="49" width="16" height="26" rx="2" fill="#2A323D" stroke-width="2.2"/>' +
+                    /* 車側銘牌 */
+                    '<rect x="148" y="96" width="118" height="20" rx="3" fill="#1D3557" stroke="#FBF4E4" stroke-width="1.6"/>' +
+                    '<text x="207" y="106" text-anchor="middle" dominant-baseline="central" stroke="none" font-family="\'Noto Sans TC\', sans-serif" font-weight="700" font-size="11" letter-spacing="2" dx="1" fill="#FBF4E4">三義 ⇄ 后里</text>' +
+                    /* 車底設備箱與轉向架 */
+                    '<rect x="6" y="128" width="398" height="11" fill="#24211E"/>' +
+                    '<rect x="132" y="138" width="144" height="12" rx="2" fill="#3B3733" stroke-width="2.5"/>' +
+                    '<circle cx="56" cy="146" r="10.5" fill="#24211E"/><circle cx="56" cy="146" r="3.8" fill="#FBF4E4" stroke="none"/>' +
+                    '<circle cx="88" cy="146" r="10.5" fill="#24211E"/><circle cx="88" cy="146" r="3.8" fill="#FBF4E4" stroke="none"/>' +
+                    '<circle cx="322" cy="146" r="10.5" fill="#24211E"/><circle cx="322" cy="146" r="3.8" fill="#FBF4E4" stroke="none"/>' +
+                    '<circle cx="354" cy="146" r="10.5" fill="#24211E"/><circle cx="354" cy="146" r="3.8" fill="#FBF4E4" stroke="none"/>' +
+                  '</g>' +
+
+                  /* 車廂風擋貫通連通道 1 */
+                  '<rect x="424" y="62" width="22" height="106" rx="3" fill="#3B3733"/>' +
+                  '<line x1="431" y1="64" x2="431" y2="166" stroke="#24211E" stroke-width="2.5"/>' +
+                  '<line x1="439" y1="64" x2="439" y2="166" stroke="#24211E" stroke-width="2.5"/>' +
+
+                  /* ===== 第一節莒光號客車（緊接在機車後方，車輪與車頂高度已對齊機車頭） ===== */
+                  '<g transform="translate(444, 44)">' +
+                    /* 紅棕色拱形車頂 + 空調機箱 */
+                    '<path d="M 4 10 Q 205 -2 406 10 L 406 34 L 4 34 Z" fill="#9E4832"/>' +
+                    '<rect x="76" y="0" width="54" height="9" rx="3" fill="#B5A99A" stroke-width="2.6"/>' +
+                    '<rect x="272" y="0" width="54" height="9" rx="3" fill="#B5A99A" stroke-width="2.6"/>' +
+                    /* 莒光號塗裝 */
+                    '<rect x="4" y="34" width="402" height="94" rx="4" fill="#D95B16"/>' +
+                    '<rect x="4" y="45" width="402" height="42" fill="#FBF4E4" stroke-width="2.6"/>' +
+                    /* 左端折疊車門 */
+                    '<rect x="14" y="42" width="28" height="82" rx="2" fill="#D95B16" stroke-width="2.8"/>' +
+                    '<rect x="19" y="49" width="18" height="26" rx="2" fill="#2A323D" stroke-width="2.2"/>' +
+                    /* 五扇客車車窗 */
+                    '<rect x="56" y="51" width="50" height="30" rx="4" fill="#2A323D" stroke-width="2.8"/>' +
+                    '<rect x="118" y="51" width="50" height="30" rx="4" fill="#2A323D" stroke-width="2.8"/>' +
+                    '<rect x="180" y="51" width="50" height="30" rx="4" fill="#2A323D" stroke-width="2.8"/>' +
+                    '<rect x="242" y="51" width="50" height="30" rx="4" fill="#2A323D" stroke-width="2.8"/>' +
+                    '<rect x="304" y="51" width="50" height="30" rx="4" fill="#2A323D" stroke-width="2.8"/>' +
+                    /* 右端折疊車門 */
+                    '<rect x="366" y="42" width="28" height="82" rx="2" fill="#D95B16" stroke-width="2.8"/>' +
+                    '<rect x="371" y="49" width="18" height="26" rx="2" fill="#2A323D" stroke-width="2.2"/>' +
+                    /* 車側銘牌 */
+                    '<rect x="142" y="96" width="128" height="20" rx="3" fill="#1D3557" stroke="#FBF4E4" stroke-width="1.6"/>' +
+                    '<text x="206" y="106" text-anchor="middle" dominant-baseline="central" stroke="none" font-family="\'Noto Sans TC\', sans-serif" font-weight="700" font-size="11" letter-spacing="2" dx="1" fill="#FBF4E4">莒光號　舊山線</text>' +
+                    /* 車底設備箱與轉向架 */
+                    '<rect x="4" y="128" width="402" height="11" fill="#24211E"/>' +
+                    '<rect x="132" y="138" width="146" height="12" rx="2" fill="#3B3733" stroke-width="2.5"/>' +
+                    '<circle cx="56" cy="146" r="10.5" fill="#24211E"/><circle cx="56" cy="146" r="3.8" fill="#FBF4E4" stroke="none"/>' +
+                    '<circle cx="88" cy="146" r="10.5" fill="#24211E"/><circle cx="88" cy="146" r="3.8" fill="#FBF4E4" stroke="none"/>' +
+                    '<circle cx="322" cy="146" r="10.5" fill="#24211E"/><circle cx="322" cy="146" r="3.8" fill="#FBF4E4" stroke="none"/>' +
+                    '<circle cx="354" cy="146" r="10.5" fill="#24211E"/><circle cx="354" cy="146" r="3.8" fill="#FBF4E4" stroke="none"/>' +
+                  '</g>' +
+
+                  /* 機車與客車連結器 */
+                  '<rect x="850" y="156" width="24" height="10" fill="#24211E"/>' +
+
+                  /* ===== 主角：E407 / E211 電力機車頭（依附圖 3/4 視角朝右行進繪製） ===== */
+                  '<g transform="translate(872, 10)">' +
+                    /* 1. 車頂高壓設備與雙集電弓（如附圖：後方升弓、前方降弓、中央電阻散熱箱） */
+                    /* 後方升起集電弓 */
+                    '<g fill="none" stroke="#24211E">' +
+                      '<rect x="42" y="34" width="56" height="6" fill="#4A453E" stroke-width="2.6"/>' +
+                      '<polyline points="54,34 34,19 72,6 108,19 88,34" stroke-width="3.2"/>' +
+                      '<line x1="48" y1="6" x2="96" y2="6" stroke-width="4"/>' +
+                      '<line x1="42" y1="10" x2="102" y2="10" stroke-width="2"/>' +
+                    '</g>' +
+                    /* 車頂中央高壓電阻散熱格柵 */
+                    '<rect x="114" y="25" width="102" height="15" rx="3" fill="#8C857B" stroke-width="3"/>' +
+                    '<line x1="126" y1="25" x2="126" y2="40" stroke-width="2"/>' +
+                    '<line x1="146" y1="25" x2="146" y2="40" stroke-width="2"/>' +
+                    '<line x1="166" y1="25" x2="166" y2="40" stroke-width="2"/>' +
+                    '<line x1="186" y1="25" x2="186" y2="40" stroke-width="2"/>' +
+                    '<line x1="206" y1="25" x2="206" y2="40" stroke-width="2"/>' +
+                    /* 前方降下收納集電弓 */
+                    '<rect x="228" y="32" width="52" height="8" rx="2" fill="#4A453E" stroke-width="2.6"/>' +
+                    '<line x1="224" y1="30" x2="284" y2="30" stroke-width="3"/>' +
+
+                    /* 2. 機車側面主車體（左長側面：乳白上半截 ＋ 橘紅下半截） */
+                    '<path d="M 12 40 L 304 40 L 304 92 L 12 92 Z" fill="#FBF4E4"/>' +
+                    '<path d="M 12 92 L 304 92 L 304 162 L 12 162 Z" fill="#D95B16"/>' +
+
+                    /* 側面駕駛室門與百葉散熱窗（依附圖配置） */
+                    /* 後端駕駛室側門與側窗 */
+                    '<rect x="22" y="54" width="32" height="96" rx="2" fill="#D95B16" stroke-width="3"/>' +
+                    '<rect x="28" y="60" width="20" height="24" rx="2" fill="#2A323D" stroke-width="2.5"/>' +
+                    /* 機械室三組橫向散熱百葉窗 */
+                    '<rect x="68" y="56" width="56" height="46" rx="3" fill="#EFE4CC" stroke-width="2.8"/>' +
+                    '<line x1="74" y1="68" x2="118" y2="68" stroke-width="2.2"/>' +
+                    '<line x1="74" y1="79" x2="118" y2="79" stroke-width="2.2"/>' +
+                    '<line x1="74" y1="90" x2="118" y2="90" stroke-width="2.2"/>' +
+                    '<rect x="136" y="56" width="56" height="46" rx="3" fill="#EFE4CC" stroke-width="2.8"/>' +
+                    '<line x1="142" y1="68" x2="186" y2="68" stroke-width="2.2"/>' +
+                    '<line x1="142" y1="79" x2="186" y2="79" stroke-width="2.2"/>' +
+                    '<line x1="142" y1="90" x2="186" y2="90" stroke-width="2.2"/>' +
+                    '<rect x="204" y="56" width="44" height="46" rx="3" fill="#EFE4CC" stroke-width="2.8"/>' +
+                    '<line x1="210" y1="68" x2="242" y2="68" stroke-width="2.2"/>' +
+                    '<line x1="210" y1="79" x2="242" y2="79" stroke-width="2.2"/>' +
+                    '<line x1="210" y1="90" x2="242" y2="90" stroke-width="2.2"/>' +
+                    /* 前端駕駛室側門與三角側窗 */
+                    '<rect x="260" y="54" width="34" height="96" rx="2" fill="#D95B16" stroke-width="3"/>' +
+                    '<rect x="266" y="60" width="22" height="24" rx="2" fill="#2A323D" stroke-width="2.5"/>' +
+                    /* 側面 E211 / E407 銘牌 */
+                    '<rect x="128" y="116" width="72" height="20" rx="2" fill="#1D3557" stroke="#FBF4E4" stroke-width="1.8"/>' +
+                    '<text x="164" y="126" text-anchor="middle" dominant-baseline="central" stroke="none" font-family="\'Noto Sans TC\', sans-serif" font-weight="700" font-size="11" letter-spacing="1" fill="#FBF4E4">E407</text>' +
+
+                    /* 3. 車頭正面透視面（向右微轉 3/4 視角，完整重現附圖正面特徵！） */
+                    /* 上半乳白色端面 */
+                    '<polygon points="304,40 398,44 402,94 304,92" fill="#FBF4E4"/>' +
+                    /* 下半橘紅色端面 */
+                    '<polygon points="304,92 402,94 404,162 304,162" fill="#D95B16"/>' +
+
+                    /* 車頂中央雙頭燈箱（如附圖發亮雙圓燈） */
+                    '<rect x="336" y="34" width="34" height="12" rx="3" fill="#EFE4CC" stroke-width="2.6"/>' +
+                    '<circle cx="346" cy="40" r="3.6" fill="#FFF8D6" stroke-width="1.8"/>' +
+                    '<circle cx="360" cy="40" r="3.6" fill="#FFF8D6" stroke-width="1.8"/>' +
+
+                    /* 正面左右兩扇大型駕駛室前窗 ＋ 雨刷 */
+                    '<polygon points="312,53 348,54 348,79 312,78" fill="#2A323D" stroke-width="3"/>' +
+                    '<line x1="336" y1="77" x2="324" y2="60" stroke="#FBF4E4" stroke-width="1.8"/>' +
+                    '<polygon points="358,54 392,55 393,80 358,79" fill="#2A323D" stroke-width="3"/>' +
+                    '<line x1="382" y1="78" x2="370" y2="61" stroke="#FBF4E4" stroke-width="1.8"/>' +
+
+                    /* 窗下雙側黑色「E407」車號牌（完全對應附圖位置） */
+                    '<rect x="313" y="84" width="32" height="13" rx="1.5" fill="#24211E" stroke="none"/>' +
+                    '<text x="329" y="90.5" text-anchor="middle" dominant-baseline="central" stroke="none" font-family="\'Noto Sans TC\', sans-serif" font-weight="700" font-size="9.5" fill="#FBF4E4">E407</text>' +
+                    '<rect x="360" y="85" width="31" height="13" rx="1.5" fill="#24211E" stroke="none"/>' +
+                    '<text x="375.5" y="91.5" text-anchor="middle" dominant-baseline="central" stroke="none" font-family="\'Noto Sans TC\', sans-serif" font-weight="700" font-size="9.5" fill="#FBF4E4">E407</text>' +
+
+                    /* 標誌性白色 V 字領帶條紋（從兩側車號牌下方匯聚至中央） */
+                    '<polyline points="306,102 353,128 400,104" fill="none" stroke="#FBF4E4" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+
+                    /* 4. 底部黑黃相間斜紋排障器 ＋ 連結器與軔管（完全重現附圖正面下緣！） */
+                    '<polygon points="304,162 404,162 412,186 306,186" fill="#E5A91A" stroke-width="3.2"/>' +
+                    /* 排障器黑色斜條紋 */
+                    '<line x1="316" y1="162" x2="310" y2="186" stroke="#24211E" stroke-width="5.5"/>' +
+                    '<line x1="332" y1="162" x2="326" y2="186" stroke="#24211E" stroke-width="5.5"/>' +
+                    '<line x1="348" y1="162" x2="342" y2="186" stroke="#24211E" stroke-width="5.5"/>' +
+                    '<line x1="368" y1="162" x2="374" y2="186" stroke="#24211E" stroke-width="5.5"/>' +
+                    '<line x1="384" y1="162" x2="390" y2="186" stroke="#24211E" stroke-width="5.5"/>' +
+                    '<line x1="398" y1="162" x2="404" y2="186" stroke="#24211E" stroke-width="5.5"/>' +
+                    /* 中央連結器與黑色氣軔軟管 */
+                    '<rect x="348" y="160" width="16" height="16" rx="2" fill="#24211E"/>' +
+                    '<path d="M 338 164 Q 332 178 342 184" fill="none" stroke="#24211E" stroke-width="3"/>' +
+                    '<path d="M 372 164 Q 378 178 368 184" fill="none" stroke="#24211E" stroke-width="3"/>' +
+
+                    /* 5. 側面底盤、電瓶箱與六輪轉向架 */
+                    '<rect x="14" y="162" width="290" height="12" fill="#24211E"/>' +
+                    '<rect x="116" y="172" width="88" height="14" rx="2" fill="#3B3733" stroke-width="2.5"/>' +
+                    '<circle cx="42" cy="180" r="11" fill="#24211E"/><circle cx="42" cy="180" r="4" fill="#FBF4E4" stroke="none"/>' +
+                    '<circle cx="72" cy="180" r="11" fill="#24211E"/><circle cx="72" cy="180" r="4" fill="#FBF4E4" stroke="none"/>' +
+                    '<circle cx="102" cy="180" r="11" fill="#24211E"/><circle cx="102" cy="180" r="4" fill="#FBF4E4" stroke="none"/>' +
+                    '<circle cx="222" cy="180" r="11" fill="#24211E"/><circle cx="222" cy="180" r="4" fill="#FBF4E4" stroke="none"/>' +
+                    '<circle cx="252" cy="180" r="11" fill="#24211E"/><circle cx="252" cy="180" r="4" fill="#FBF4E4" stroke="none"/>' +
+                    '<circle cx="282" cy="180" r="11" fill="#24211E"/><circle cx="282" cy="180" r="4" fill="#FBF4E4" stroke="none"/>' +
+                  '</g>' +
+                '</g>' +
+              '</defs>' +
+              '<!-- 底層：實心手抖塗色，確保車身完全不透明不透出背景 -->' +
+              '<use href="#traTrainShapes"/>' +
+              '<!-- 疊層：蠟筆顆粒筆觸，保留手繪顆粒質感 -->' +
+              '<use href="#traTrainShapes" filter="url(#crayon)" opacity="0.55"/>' +
+            '</svg>' +
+          '</div>' +
+          '<button class="flyer" id="openEnv" type="button" disabled aria-label="點開這封信">' +
+            '<span class="tap" aria-hidden="true">點開這封信</span>' +
+            '<span class="envsvg">' + ENV_CLOSED + '</span>' +
+          '</button>' +
+        '</div>';
+      }
+
+      /* =====================================================================
+         狀態與互動邏輯
+         ===================================================================== */
+      var KEYS = ['A', 'B', 'C', 'D'];
+      var $ = function (s) { return document.querySelector(s); };
+      var state = { i: 0, answers: [], lock: false };
+      var cur = { key: null, invite: '' };
+      var travelerName = '';
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var introTimers = [];
+
+      function focusEl(el) {
+        if (el) {
+          try { el.focus({ preventScroll: true }); } catch (e) {}
+        }
+      }
+
+      function clearIntro() {
+        introTimers.forEach(clearTimeout);
+        introTimers = [];
+      }
+
+      function landed() {
+        var st = $('#stage');
+        if (!st || st.classList.contains('landed')) return;
+        st.classList.add('landed');
+        $('#openEnv').disabled = false;
+        [['#g1', 0], ['#g2', 550]].forEach(function (a) {
+          var el = $(a[0]);
+          el.hidden = false;
+          el.style.animation = 'rise .65s ease-out ' + (reduce ? 0 : a[1]) + 'ms backwards';
+        });
+      }
+
+      function openEnvelope() {
+        var st = $('#stage'), btn = $('#openEnv');
+        if (!st || !st.classList.contains('landed') || st.classList.contains('opened')) return;
+        st.classList.add('opened');
+        btn.disabled = true;
+        $('#g1').hidden = true;
+        $('#g2').hidden = true;
+        btn.querySelector('.envsvg').innerHTML = ENV_OPENED;
+
+        var lb = $('#letterBox');
+        lb.hidden = false;
+        lb.style.animation = 'slideout .75s cubic-bezier(.2,.8,.2,1) both';
+
+        var ao = $('#afterOpen');
+        ao.hidden = false;
+        ao.style.animation = 'rise .65s ease-out ' + (reduce ? 0 : 750) + 'ms backwards';
+      }
+
+      function playIntro() {
+        var st = $('#stage');
+        if (!st) return;
+        clearIntro();
+        st.classList.remove('play', 'landed', 'opened');
+        ['#g1', '#g2', '#letterBox', '#afterOpen'].forEach(function (q) {
+          var el = $(q);
+          el.hidden = true;
+          el.style.animation = '';
+        });
+        var btn = $('#openEnv');
+        btn.disabled = true;
+        btn.querySelector('.envsvg').innerHTML = ENV_CLOSED;
+        void st.offsetWidth;
+        if (reduce) {
+          landed();
+          return;
+        }
+        st.classList.add('play');
+        introTimers.push(setTimeout(landed, 10200));
+      }
+
+      function show(id) {
+        ['intro', 'quiz', 'bridge', 'result'].forEach(function (v) {
+          $('#' + v).hidden = (v !== id);
+        });
+        focusEl($('#' + id + ' [data-focus]'));
+        try { window.scrollTo(0, 0); } catch (e) {}
+        if (id === 'intro') playIntro();
+      }
+
+      function optHTML(o, idx, picked) {
+        var s = o.s;
+        var cut = s.indexOf('——');
+        var html = cut > -1 ? '<b>' + s.slice(0, cut) + '</b>——' + s.slice(cut + 2) : s;
+        return '<li class="ticket-opt">' +
+          '<button type="button" class="opt" data-i="' + idx + '" aria-pressed="' + (picked === idx) + '">' +
+            '<span class="key" aria-hidden="true">' + KEYS[idx] + '</span>' +
+            '<span>' + html + '</span>' +
+          '</button>' +
+        '</li>';
+      }
+
+      function renderQ() {
+        var q = Q[state.i], n = state.i;
+        var bars = '';
+        for (var k = 0; k < Q.length; k++) {
+          bars += '<i class="' + (k < n ? 'done' : (k === n ? 'now' : '')) + '" style="left:' + (k * 20) + '%"></i>';
+        }
+        $('#jdots').innerHTML = bars;
+        $('#train').style.left = (n * 20) + '%';
+        $('#jdone').style.width = (n * 20) + '%';
+        $('#stopNo').textContent = '第' + CN[n] + '站';
+        $('#stopKm').textContent = KMS[n];
+        $('#stopName').textContent = STOPS[n];
+
+        var h = '<p class="scene">' + q.scene + '</p>';
+        if (q.quote) {
+          h += '<div class="pw"><p class="quote paper" id="qTitle" tabindex="-1" data-focus>' + q.quote + '</p></div>';
+          h += '<p class="after">' + q.after + '</p>';
+        } else {
+          h += '<p class="ask" id="qTitle" tabindex="-1" data-focus>' + q.ask + '</p>';
+        }
+        h += '<ul class="opts">';
+        q.opts.forEach(function (o, idx) { h += optHTML(o, idx, state.answers[n]); });
+        h += '</ul>';
+
+        var box = $('#qbox');
+        box.style.animation = 'none';
+        box.innerHTML = h;
+        void box.offsetWidth;
+        box.style.animation = '';
+        $('#back').textContent = n === 0 ? '回到這封信' : '回上一站';
+        state.lock = false;
+      }
+
+      function pick(idx) {
+        if (state.lock) return;
+        state.lock = true;
+        state.answers[state.i] = idx;
+        document.querySelectorAll('#qbox .opt').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(Number(b.dataset.i) === idx));
+        });
+        setTimeout(function () {
+          if (state.i < Q.length - 1) {
+            state.i++;
+            renderQ();
+            focusEl($('#qTitle'));
+            try { window.scrollTo(0, 0); } catch (e) {}
+          } else {
+            buildResult();
+            show('bridge');
+          }
+        }, reduce ? 0 : 320);
+      }
+
+      /* 前五題各 1 分，第六題 1.5 分；同分時以第六題的選擇為最終歸屬 */
+      function compute() {
+        var score = { eng: 0, time: 0, folk: 0, view: 0 };
+        var last = { eng: -1, time: -1, folk: -1, view: -1 };
+        state.answers.forEach(function (a, qi) {
+          var t = Q[qi].opts[a].t;
+          score[t] += WEIGHT[qi];
+          last[t] = qi;
+        });
+        var max = Math.max.apply(null, ORDER.map(function (k) { return score[k]; }));
+        var tied = ORDER.filter(function (k) { return score[k] === max; });
+        var q6 = Q[5].opts[state.answers[5]].t;
+        var winner = tied.length > 1 ? q6 : tied[0];
+        var rest = ORDER.filter(function (k) { return k !== winner; }).sort(function (a, b) {
+          return (score[b] - score[a]) || (last[b] - last[a]);
+        });
+        return { score: score, ranked: [winner].concat(rest) };
+      }
+
+      function buildResult() {
+        var r = compute();
+        var key = r.ranked[0];
+        var top = TYPES[key];
+        var partner = TYPES[top.partner];
+        cur.key = key;
+
+        $('#resName').textContent = top.name;
+        $('#card').innerHTML = cardSVG(key, travelerName);
+        $('#resDesc').textContent = top.desc;
+        $('#resGuide').textContent = top.guide;
+        $('#resGuideSub').textContent = top.guideSub || '';
+
+        /* 綁定故事引路人去背插畫（無圖時自動顯示手繪蠟筆人物頭像備援） */
+        var avatarBox = $('#resGuideAvatar');
+        avatarBox.innerHTML = fallbackGuideSVG(key);
+        if (GUIDE_ART[key]) {
+          var gImg = new Image();
+          gImg.onload = function () {
+            avatarBox.innerHTML = '<img src="' + esc(GUIDE_ART[key]) + '" alt="' + esc(top.guide) + '">';
+          };
+          gImg.src = GUIDE_ART[key];
+        }
+
+        $('#resLetter').innerHTML = top.letter.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+        $('#resSpots').innerHTML = top.spots.map(function (s) {
+          return '<li><h4>' + s.n + '</h4><p>' + s.d + '</p></li>';
+        }).join('');
+
+        $('#sealed').hidden = false;
+        $('#opened').hidden = true;
+        $('#openLetter').setAttribute('aria-expanded', 'false');
+        $('#envT').textContent = '揭開寫信人回信';
+        $('#letterPanel').hidden = true;
+        $('#letterFace').hidden = true;
+        $('#card').hidden = false;
+        $('#msg').textContent = '';
+        $('#fallback').hidden = true;
+
+        cur.invite = '我在《山線旅人檔案》測出來是「' + top.name + '」，最適合和「' + partner.name + '」一起沿著舊山線出發（' + top.pair + '）。你會是哪一種旅人？ ' + SITE;
+      }
+
+      function applyTravelerName() {
+        var val = ($('#travelerInput').value || '').trim();
+        travelerName = val;
+        if (cur.key) {
+          $('#card').innerHTML = cardSVG(cur.key, travelerName);
+          $('#msg').textContent = val ? '已將「' + val + '」蓋印至檔案卡！' : '已恢復預設旅人署名。';
+        }
+      }
+
+      function saveCard() {
+        var msg = $('#msg');
+        msg.textContent = '正在印製高解析檔案卡…';
+        try {
+          var svgStr = cardSVG(cur.key, travelerName);
+          var img = new Image();
+          img.onload = function () {
+            var c = document.createElement('canvas');
+            c.width = 1440;
+            c.height = 2120;
+            var ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0, c.width, c.height);
+            try {
+              var url = c.toDataURL('image/png');
+              var a = document.createElement('a');
+              a.download = '山線旅人檔案-' + TYPES[cur.key].name + '.png';
+              a.href = url;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              msg.textContent = '檔案卡已儲存為 PNG 圖檔！';
+            } catch (err) {
+              msg.textContent = '瀏覽器限制直接下載，請直接長按或截圖保存上方檔案卡。';
+            }
+          };
+          img.onerror = function () {
+            msg.textContent = '目前環境無法直接匯出，請截圖保存上方檔案卡。';
+          };
+          img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+        } catch (e) {
+          msg.textContent = '目前環境無法直接匯出，請截圖保存上方檔案卡。';
+        }
+      }
+
+      function invite() {
+        var msg = $('#msg'), fb = $('#fallback');
+        fb.value = cur.invite;
+        fb.hidden = false;
+        fb.focus();
+        fb.select();
+        try {
+          var ok = document.execCommand('copy');
+          if (ok) {
+            fb.hidden = true;
+            msg.textContent = '已複製邀請文字，快傳給旅伴吧！';
+            return;
+          }
+        } catch (e) {}
+        msg.textContent = '請複製上方框內的邀請文字分享給朋友';
+      }
+
+      function toggleLetter() {
+        var btn = $('#openLetter');
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(open));
+        $('#card').hidden = open;
+        $('#letterFace').hidden = !open;
+        $('#letterPanel').hidden = !open;
+        $('#stampBar').hidden = open;
+        $('#envT').textContent = open ? '回到旅人檔案卡' : '揭開寫信人回信';
+        try {
+          $('#flip').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+        } catch (e) {}
+      }
+
+      function unseal() {
+        $('#sealed').hidden = true;
+        $('#opened').hidden = false;
+        focusEl($('#resName'));
+      }
+
+      function restart() {
+        state.i = 0;
+        state.answers = [];
+        state.lock = false;
+        show('intro');
+      }
+
+      /* 綁定事件 */
+      $('#unseal').addEventListener('click', unseal);
+      $('#heroArt').addEventListener('click', function (e) {
+        if (e.target.closest('#openEnv')) openEnvelope();
+        else landed();
+      });
+      $('#start').addEventListener('click', function () {
+        state.i = 0;
+        state.answers = [];
+        renderQ();
+        show('quiz');
+        focusEl($('#qTitle'));
+      });
+      $('#qbox').addEventListener('click', function (e) {
+        var b = e.target.closest('.opt');
+        if (b) pick(Number(b.dataset.i));
+      });
+      $('#back').addEventListener('click', function () {
+        if (state.lock) return;
+        if (state.i === 0) {
+          show('intro');
+          return;
+        }
+        state.i--;
+        renderQ();
+        focusEl($('#qTitle'));
+      });
+      $('#seeResult').addEventListener('click', function () { show('result'); });
+      $('#applyNameBtn').addEventListener('click', applyTravelerName);
+      $('#travelerInput').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') applyTravelerName();
+      });
+      $('#saveBtn').addEventListener('click', saveCard);
+      $('#inviteBtn').addEventListener('click', invite);
+      $('#openLetter').addEventListener('click', toggleLetter);
+      $('#again').addEventListener('click', restart);
+
+      /* 綁定開場勝興車站與過渡頁復興號插畫（無圖時保留向量插畫備援） */
+      function bindCustomDecor() {
+        var fuxingBox = $('#bridgeFuxingBox');
+        if (fuxingBox) {
+          fuxingBox.innerHTML = fallbackFuxingSVG();
+          if (CUSTOM_ART.fuxing) {
+            var testFuxing = new Image();
+            testFuxing.onload = function () {
+              fuxingBox.innerHTML = '<img src="' + esc(CUSTOM_ART.fuxing) + '" alt="舊山線復興號手繪插畫">';
+            };
+            testFuxing.src = CUSTOM_ART.fuxing;
+          }
+        }
+        var stationBox = $('#introStationDecor');
+        if (stationBox && CUSTOM_ART.station) {
+          var testStation = new Image();
+          testStation.onload = function () {
+            stationBox.innerHTML = '<img src="' + esc(CUSTOM_ART.station) + '" alt="勝興車站手繪插畫">';
+          };
+          testStation.src = CUSTOM_ART.station;
+        }
+      }
+
+      /* 初始化 */
+      try {
+        $('#heroArt').innerHTML = heroScene();
+        var sk = $('#skySrc');
+        $('#stage').insertBefore(sk, $('#stage').firstChild);
+        preloadCustomArt();
+        bindCustomDecor();
+        playIntro();
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
