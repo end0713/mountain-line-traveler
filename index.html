@@ -2870,7 +2870,7 @@
         s += seal(626, 636, 44, 112, '第' + CN[idx] + '站', 3, u);
 
         /* 關鍵字（重磅鉛字宋體） */
-        s += '<text x="360" y="796" text-anchor="middle" font-family="' + SERIF + '" font-size="26" font-weight="700" letter-spacing="2" fill="' + INKB + '">〇 ' + t.tags.join(' 〇 ') + ' 〇</text>';
+        s += '<text x="360" y="796" text-anchor="middle" font-family="' + SERIF + '" font-size="26" font-weight="700" letter-spacing="2" fill="' + INKB + t.tags.join('  ·  ');
 
         /* 旅人署名列（公文黑體標籤 + 鉛字署名） */
         if (cleanName) {
