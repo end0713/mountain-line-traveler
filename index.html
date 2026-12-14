@@ -1658,6 +1658,90 @@
       min-height: 2.5rem;
     }
 
+    /* 旅人四向踏查雷達圖分析面板（老台鐵硬票手札風格） */
+    .radar-panel {
+      margin-top: 1.25rem;
+      padding: 1.2rem 1.15rem 1.3rem;
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      box-shadow: 0 4px 0 rgba(36, 33, 30, 0.16);
+    }
+
+    .radar-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed var(--line);
+    }
+
+    .radar-badge {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--tra-orange);
+      background: #FFF9EE;
+      border: 1.5px solid var(--tra-orange);
+      border-radius: 4px;
+      padding: 0.15rem 0.5rem;
+    }
+
+    .radar-chart-wrap {
+      margin: 0.75rem auto 0.35rem;
+      max-width: 22rem;
+    }
+
+    .radar-chart-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .radar-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem 0.85rem;
+      margin-top: 0.5rem;
+      padding-top: 0.75rem;
+      border-top: 1.5px dashed var(--line);
+    }
+
+    .radar-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.42rem 0.65rem;
+      background: var(--paper);
+      border: 1.2px solid rgba(36, 33, 30, 0.28);
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+
+    .radar-item.is-top {
+      background: #EFE3C4;
+      border-color: var(--tra-blue);
+      box-shadow: inset 3px 0 0 var(--tra-orange);
+    }
+
+    .radar-item-name {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .radar-item-val {
+      font-weight: 900;
+      color: var(--tra-blue);
+      white-space: nowrap;
+    }
+
+    .radar-item.is-top .radar-item-val {
+      color: var(--tra-orange);
+    }
+
     .actions {
       display: flex;
       flex-wrap: wrap;
@@ -2013,7 +2097,17 @@
                   </div>
                 </div>
 
-                <!-- 旅人即時署名（同步更新至 SVG 檔案卡與匯出 PNG） -->
+                <!-- 旅人四向踏查雷達圖分析 -->
+                <div class="radar-panel" id="radarPanel" aria-labelledby="radarHeading">
+                  <div class="radar-panel-head">
+                    <h3 class="sec" id="radarHeading">山線踏查視角雷達圖</h3>
+                    <span class="radar-badge">四維分布</span>
+                  </div>
+                  <div class="radar-chart-wrap" id="radarChart"></div>
+                  <div class="radar-legend" id="radarLegend"></div>
+                </div>
+
+                <!-- 旅人署名輸入框 -->
                 <div class="name-stamp-box">
                   <label for="travelerNameInput">檔案卡旅人署名：</label>
                   <input class="name-stamp-input" id="travelerNameInput" type="text" maxlength="10" placeholder="輸入你的名字或代號（選填）" autocomplete="off">
@@ -3154,6 +3248,97 @@
         cur.pngPromise.catch(function () {});
       }
 
+      /* 繪製旅人四向踏查雷達圖（SVG 矢量圖＋數據列表） */
+      function renderRadar(score, topKey) {
+        var chartBox = $('#radarChart');
+        var legendBox = $('#radarLegend');
+        if (!chartBox || !legendBox) return;
+
+        /* 四個向度依順時針（上、右、下、左）排列 */
+        var axes = [
+          { key: 'eng',  label: '構造與時間', short: '構造工法', dx: 0,  dy: -1, anchor: 'middle', lx: 190, ly: 28 },
+          { key: 'view', label: '風景與新生', short: '風景新生', dx: 1,  dy: 0,  anchor: 'start',  lx: 318, ly: 149 },
+          { key: 'folk', label: '聚落與日常', short: '聚落日常', dx: 0,  dy: 1,  anchor: 'middle', lx: 190, ly: 274 },
+          { key: 'time', label: '傷痕與記憶', short: '傷痕記憶', dx: -1, dy: 0,  anchor: 'end',    lx: 62,  ly: 149 }
+        ];
+
+        var cx = 190, cy = 144, maxR = 96;
+        /* 六題滿分 6.5 分，設定動態上限（至少 4.5 分）讓圖形比例飽滿清晰 */
+        var rawMax = Math.max.apply(null, axes.map(function (a) { return score[a.key] || 0; }));
+        var scaleMax = Math.max(4.5, Math.ceil(rawMax));
+        var totalScore = axes.reduce(function (acc, a) { return acc + (score[a.key] || 0); }, 0) || 1;
+
+        var svg = '<svg viewBox="0 0 380 292" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="旅人四向踏查傾向雷達圖">';
+        /* 背景淡米紙圓盤 */
+        svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (maxR + 10) + '" fill="#FBF6E8" stroke="#C8B796" stroke-width="1.2" stroke-dasharray="4 4"/>';
+
+        /* 四層同心菱形刻度網格 */
+        [0.25, 0.5, 0.75, 1].forEach(function (ratio, idx) {
+          var r = maxR * ratio;
+          var pts = axes.map(function (a) {
+            return (cx + a.dx * r).toFixed(1) + ',' + (cy + a.dy * r).toFixed(1);
+          }).join(' ');
+          svg += '<polygon points="' + pts + '" fill="' + (idx === 3 ? 'rgba(231,217,188,0.28)' : 'none') + '" stroke="' + (idx === 3 ? '#183254' : '#C8B796') + '" stroke-width="' + (idx === 3 ? '1.6' : '1.1') + '"/>';
+        });
+
+        /* 十字主軸線 */
+        svg += '<line x1="' + cx + '" y1="' + (cy - maxR) + '" x2="' + cx + '" y2="' + (cy + maxR) + '" stroke="#B5A382" stroke-width="1.2" stroke-dasharray="3 3"/>';
+        svg += '<line x1="' + (cx - maxR) + '" y1="' + cy + '" x2="' + (cx + maxR) + '" y2="' + cy + '" stroke="#B5A382" stroke-width="1.2" stroke-dasharray="3 3"/>';
+
+        /* 計算旅人實際得分多邊形頂點（基礎保底 0.14 比例，避免 0 分時退化成單線） */
+        var dataPts = axes.map(function (a) {
+          var val = score[a.key] || 0;
+          var norm = 0.14 + 0.86 * Math.min(1, val / scaleMax);
+          return {
+            x: cx + a.dx * maxR * norm,
+            y: cy + a.dy * maxR * norm,
+            val: val,
+            key: a.key
+          };
+        });
+
+        var polyStr = dataPts.map(function (p) {
+          return p.x.toFixed(1) + ',' + p.y.toFixed(1);
+        }).join(' ');
+
+        /* 數據面積（莒光橘半透明填色＋台鐵深藍實線邊框） */
+        svg += '<polygon points="' + polyStr + '" fill="rgba(198, 73, 30, 0.24)" stroke="#183254" stroke-width="2.6" stroke-linejoin="round"/>';
+
+        /* 頂點圓點標記（最高分向度以朱紅橘強調） */
+        dataPts.forEach(function (p) {
+          var isTop = (p.key === topKey);
+          svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (isTop ? '6' : '4.5') + '" fill="' + (isTop ? '#C6491E' : '#183254') + '" stroke="#FFF9EE" stroke-width="2"/>';
+        });
+
+        /* 四軸標籤與分數 */
+        axes.forEach(function (a) {
+          var isTop = (a.key === topKey);
+          var val = score[a.key] || 0;
+          var pct = Math.round((val / totalScore) * 100);
+          svg += '<text x="' + a.lx + '" y="' + a.ly + '" text-anchor="' + a.anchor + '" font-family="' + SANS + '" font-size="13.5" font-weight="900" fill="' + (isTop ? '#C6491E' : '#183254') + '">' + a.short + '</text>';
+          svg += '<text x="' + a.lx + '" y="' + (a.ly + 16) + '" text-anchor="' + a.anchor + '" font-family="' + SANS + '" font-size="11.5" font-weight="700" fill="#5C5246">' + val + ' 分 (' + pct + '%)</text>';
+        });
+
+        svg += '</svg>';
+        chartBox.innerHTML = svg;
+
+        /* 渲染下方四向數據明細格（依分數由高至低排列） */
+        var sorted = axes.slice().sort(function (a, b) {
+          if (b.key === topKey) return 1;
+          if (a.key === topKey) return -1;
+          return (score[b.key] || 0) - (score[a.key] || 0);
+        });
+        legendBox.innerHTML = sorted.map(function (a) {
+          var val = score[a.key] || 0;
+          var pct = Math.round((val / totalScore) * 100);
+          var isTop = (a.key === topKey);
+          return '<div class="radar-item' + (isTop ? ' is-top' : '') + '">' +
+            '<span class="radar-item-name">' + (isTop ? '★ ' : '') + a.label + '</span>' +
+            '<span class="radar-item-val">' + val + ' 分 · ' + pct + '%</span>' +
+            '</div>';
+        }).join('');
+      }
+
       /* 綁定故事引路人去背肖像（有圖顯示去背 PNG，無圖自動顯示手繪蠟筆頭像向量備援） */
       function renderGuideAvatar(key) {
         var box = $('#resGuideAvatar');
@@ -3180,6 +3365,7 @@
 
         $('#resName').textContent = top.name;
         refreshCard();
+        renderRadar(r.score, key);
         $('#resDesc').textContent = top.desc;
         $('#resGuide').textContent = top.guide;
         if ($('#resGuideEra')) $('#resGuideEra').textContent = top.era || '';
