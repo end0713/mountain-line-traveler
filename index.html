@@ -1944,13 +1944,13 @@
 
         <div class="pw tilt" id="letterBox" hidden tabindex="-1">
           <div class="letter paper">
-            如果有一天，你來到這條鐵道，請替我看看那些留下來的東西。
+            如果你看到了這封信，請替我去鐵道那裡看看那些留下來的東西。
           </div>
         </div>
 
         <div id="afterOpen" hidden>
-          <p class="narr">信的尾端寫著一個地點。</p>
-          <p class="narr">你決定帶著這封信出發。</p>
+          <p class="narr">信的尾端寫著一個地點，</p>
+          <p class="narr">你決定去看看信裡說的那些「留下來的東西」。</p>
           <div class="intro-actions">
             <button class="btn" id="start" type="button">帶著信出發</button>
           </div>
@@ -2028,19 +2028,21 @@
           <i class="mull"></i>
         </div>
         <div class="bridge">
-          <p class="b1" tabindex="-1" data-focus>你剛才走過的——</p>
-          <p class="b2">橫跨山谷的舊鐵橋、靜止的老車站、被草木包圍的鐵軌。</p>
+          <p class="b1" tabindex="-1" data-focus>你剛才走過的那些：</p>
+          <p class="b2">橫跨山谷的舊鐵橋、靜止的老車站、</p>
+          <p class="b2">被草木包圍的鐵軌。</p>
           <p class="b3">它們都不是虛構的場景。</p>
-          <p class="b4">
-            這條跨越苗栗三義與台中后里，自 1908 年全線通車、直到 1998 年才停駛的百年鐵道，真實存在於台灣山林之間——它的名字，叫做<span class="stampname" aria-label="舊山線"><i aria-hidden="true">舊</i><i aria-hidden="true">山</i><i aria-hidden="true">線</i></span>。
-          </p>
+          <p class="b4">這條鐵道跨越苗栗三義與台中后里，</p>
+          <p class="b4">自 1908 年全線通車、直到 1998 年才停駛，</p>
+          <p class="b4">而它的名字，叫做</p>
+          <span class="stampname" aria-label="舊山線"><i aria-hidden="true">舊</i><i aria-hidden="true">山</i><i aria-hidden="true">線</i></span>。
           <!-- 過渡頁復興號插畫（有圖顯示 復興號有色.png，無圖自動顯示手繪向量備援） -->
           <div class="bridge-fuxing" aria-hidden="true">
             <div id="bridgeFuxingBox"></div>
             <span class="bridge-fuxing-cap">舊山線記憶列車・復興號</span>
           </div>
-          <p class="b5">剛才的每一個選擇，都已經替你寫下專屬的旅人檔案。</p>
-          <p class="b6">而寫下這封信的人，也正在山線的另一端等你。</p>
+          <p class="b5">你剛才沿路做出的每個選擇，都已經收進這份旅人檔案裡。</p>
+          <p class="b6">而寫下這封信的人，也正在舊山線的另一端等你。</p>
           <button class="btn go" id="seeResult" type="button">查看我的旅人檔案</button>
         </div>
       </div>
@@ -2065,7 +2067,7 @@
         <div class="sealed" id="sealed">
           <button class="unseal" id="unseal" type="button">
             <span class="closed" aria-hidden="true"><span class="seal">拆信</span></span>
-            <span class="t">你的旅人檔案已經封好</span>
+            <span class="t">你的旅人檔案已經寫好</span>
             <span class="s">點一下，拆開檔案袋</span>
           </button>
         </div>
@@ -2079,7 +2081,7 @@
             </button>
             <button class="view-tab" id="tabLetter" type="button" role="tab" aria-selected="false" aria-controls="faceLetter">
               <span class="tab-dot" aria-hidden="true"></span>
-              <span>② 引路人回信</span>
+              <span>② 引路人的信</span>
             </button>
           </div>
 
@@ -2102,8 +2104,8 @@
                 <!-- 旅人四向踏查雷達圖分析 -->
                 <div class="radar-panel" id="radarPanel" aria-labelledby="radarHeading">
                   <div class="radar-panel-head">
-                    <h3 class="sec" id="radarHeading">山線踏查視角雷達圖</h3>
-                    <span class="radar-badge">四維分布</span>
+                    <h3 class="sec" id="radarHeading">這趟旅程裡，你把目光留在了哪裡</h3>
+                    <span class="radar-badge">踏查紀錄</span>
                   </div>
                   <div class="radar-chart-wrap" id="radarChart"></div>
                   <div class="radar-legend" id="radarLegend"></div>
@@ -2627,7 +2629,7 @@
 
       var TYPES = {
         eng: {
-          name: '構造與時間的凝視者',
+          name: '造橋的凝視者',
           en: 'THE WATCHER OF STRUCTURE & TIME',
           tags: ['看懂工法', '結構視角', '耐心推敲'],
           partner: 'view',
@@ -2647,7 +2649,7 @@
           ]
         },
         time: {
-          name: '傷痕與記憶的傾聽者',
+          name: '歷史的傾聽者',
           en: 'THE LISTENER TO SCARS & MEMORY',
           tags: ['痕跡閱讀', '記憶守護', '安靜凝視'],
           partner: 'folk',
@@ -2667,7 +2669,7 @@
           ]
         },
         folk: {
-          name: '聚落與日常的觀察者',
+          name: '山城的尋常客',
           en: 'THE OBSERVER OF VILLAGE & DAILY LIFE',
           tags: ['生活溫度', '人情觀察', '慢步閒談'],
           partner: 'time',
@@ -2689,7 +2691,7 @@
           ]
         },
         view: {
-          name: '風景與新生的漫遊者',
+          name: '軌道的逐光人',
           en: 'THE WANDERER OF LANDSCAPE & RENEWAL',
           tags: ['光影捕捉', '風景感受', '新生視角'],
           partner: 'eng',
