@@ -2827,10 +2827,6 @@
         s += '<text x="92" y="80" font-family="' + SANS + '" font-size="14" font-weight="700" letter-spacing="2" fill="' + SOFT + '">起點：苗栗三義  ➔  終點：台中后里</text>';
         s += '<text x="674" y="56" text-anchor="end" font-family="' + SANS + '" font-size="15" font-weight="900" letter-spacing="1" fill="' + BRICK + '">NO. 0' + (idx + 1) + '</text>';
         s += '<text x="674" y="80" text-anchor="end" font-family="' + SANS + '" font-size="13" font-weight="700" letter-spacing="1" fill="' + SOFT + '">1908–1998</text>';
-        s += '<text x="92" y="56" font-family="' + SERIF + '" font-size="22" font-weight="900" letter-spacing="3" fill="' + NAVY + '">舊山線旅人通行證</text>';
-        s += '<text x="92" y="80" font-family="' + SANS + '" font-size="14" font-weight="700" letter-spacing="2" fill="' + SOFT + '">起點：苗栗三義  ➔  終點：台中后里</text>';
-        s += '<text x="646" y="56" text-anchor="end" font-family="' + SANS + '" font-size="15" font-weight="900" letter-spacing="1" fill="' + BRICK + '">NO. 0' + (idx + 1) + '</text>';
-        s += '<text x="646" y="80" text-anchor="end" font-family="' + SANS + '" font-size="13" font-weight="700" letter-spacing="1" fill="' + SOFT + '">1908–1998</text>';
         s += '<g transform="translate(668,60)" color="' + NAVY + '">';
         s += '<circle r="15" fill="#FBF6E8" stroke="currentColor" stroke-width="1.8"/>';
         s += '<g transform="translate(-10,-10) scale(0.3125)">';
@@ -2862,15 +2858,15 @@
         s += seal(626, 636, 44, 112, '第' + CN[idx] + '站', 3, u);
 
         /* 關鍵字（重磅鉛字宋體） */
-        s += '<text x="360" y="796" text-anchor="middle" font-family="' + SERIF + '" font-size="26" font-weight="700" letter-spacing="2" fill="' + INKB + t.tags.join('  ·  ');
+        s += '<text x="360" y="796" text-anchor="middle" font-family="' + SERIF + '" font-size="26" font-weight="700" letter-spacing="2" fill="' + INKB + '">' + t.tags.join('  ') + '</text>';
 
-        /* 旅人署名列（粗實框，且固定位置不影響下方排版） */
+        /* 旅人署名列（粗實框，不加 stroke-dasharray） */
         if (cleanName) {
-          s += '<rect x="160" y="812" width="400" height="42" rx="6" fill="#FBF6E8" stroke="' + NAVY + '" stroke-width="2.6"/>';
+          s += '<rect x="160" y="812" width="400" height="42" rx="6" fill="#FBF6E8" stroke="' + NAVY + '" stroke-width="3.2"/>';
           s += '<text x="360" y="840" text-anchor="middle" font-family="' + SERIF + '" font-size="21" font-weight="900" letter-spacing="2" fill="' + NAVY + '">踏查旅人：' + esc(cleanName) + '</text>';
         }
 
-        /* 最佳旅伴推薦區（固定座標，輸入名字後完全不改動原本排版） */
+        /* 最佳旅伴推薦區（固定 y 座標，輸入名字前後位置完全不變） */
         s += '<text x="360" y="886" text-anchor="middle" font-family="' + SANS + '" font-size="16" font-weight="700" letter-spacing="3" fill="' + SOFT + '">最適合一起出發的旅伴</text>';
         s += '<text x="360" y="934" text-anchor="middle" font-family="' + SERIF + '" font-size="44" font-weight="900" letter-spacing="2" fill="' + DENIM + '">' + p.name + '</text>';
         s += '<text x="360" y="972" text-anchor="middle" font-family="' + SANS + '" font-size="20" font-weight="500" fill="' + INKB + '">「' + t.pair + '」</text>';
