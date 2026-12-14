@@ -2634,7 +2634,7 @@
           en: 'THE WATCHER OF STRUCTURE & TIME',
           tags: ['看懂工法', '結構視角', '耐心推敲'],
           partner: 'view',
-          pair: '一個看懂百年工法，一個捕捉當下光影',
+          pair: '他帶你看見當下林間的光影，你帶他讀懂百年前的工法。',
           desc: '走進舊山線時，最先留住你腳步的往往不是風景，而是紅磚砌法、鋼樑接縫與隧道的弧度。你習慣從工藝與結構去理解一個地方，因為你知道，每一塊磚瓦能撐過百年風雨，背後都是無數雙手一寸寸算出來的堅持。',
           guide: '昔日築路工人',
           era: '1900s 舊山線開鑿與築橋時期',
@@ -2654,7 +2654,7 @@
           en: 'THE LISTENER TO SCARS & MEMORY',
           tags: ['痕跡閱讀', '記憶守護', '安靜凝視'],
           partner: 'folk',
-          pair: '一個讀出傷痕的重量，一個記下日子的溫度',
+          pair: '他帶你嘗遍山城裡的日常煙火，你帶他聽見磚縫裡的往事。',
           desc: '別人走過鐵道看見的是懷舊，你卻總會被那些生鏽的螺絲、斷裂的紅磚絆住目光。你知道，這些凹凸不平的痕跡不是老舊，而是這片土地曾經歷劇變後，留給後來者的記號。',
           guide: '地震見證者',
           era: '1935 關刀山地震 & 1999 九二一地震見證',
@@ -2674,7 +2674,7 @@
           en: 'THE OBSERVER OF VILLAGE & DAILY LIFE',
           tags: ['生活溫度', '人情觀察', '慢步閒談'],
           partner: 'time',
-          pair: '一個讀出傷痕的重量，一個記下日子的溫度',
+          pair: '他帶你讀出歷史留下的刻痕，你帶他找回屋簷下的人情溫度。',
           desc: '比起宏大的歷史年份，你更在意這裡以前怎麼過日子。無論是老車站的木窗、斜坡上的雜貨店、月台邊等車的人，對你來說，只有擁有人們生活過的煙火氣，一條鐵路才算真正活著。',
           guide: '過去車站站務人員',
           era: '十六份／勝興車站值勤歲月（至 1998 停駛）',
@@ -2696,7 +2696,7 @@
           en: 'THE WANDERER OF LANDSCAPE & RENEWAL',
           tags: ['光影捕捉', '風景感受', '新生視角'],
           partner: 'eng',
-          pair: '一個看懂百年工法，一個捕捉當下光影',
+          pair: '他帶你讀懂百年前的工法，你帶他看見此刻的風景。',
           desc: '你不覺得停駛就是結束。看著蕨類爬上舊枕木、陽光穿過隧道口，你更在意這條百歲老路現在正以什麼樣子繼續呼吸，也總能從光影與綠意裡，替老地方找到新的看法。',
           guide: '當代文化導覽者',
           era: '舊山線文化保存與鐵道自行車時代',
@@ -3305,10 +3305,10 @@
 
         /* 四個向度依順時針（上、右、下、左）排列 */
         var axes = [
-          { key: 'eng',  label: '構造與時間', short: '構造工法', dx: 0,  dy: -1, anchor: 'middle', lx: 190, ly: 28 },
-          { key: 'view', label: '風景與新生', short: '風景新生', dx: 1,  dy: 0,  anchor: 'start',  lx: 318, ly: 149 },
-          { key: 'folk', label: '聚落與日常', short: '聚落日常', dx: 0,  dy: 1,  anchor: 'middle', lx: 190, ly: 274 },
-          { key: 'time', label: '傷痕與記憶', short: '傷痕記憶', dx: -1, dy: 0,  anchor: 'end',    lx: 62,  ly: 149 }
+          { key: 'eng',  label: '老橋與工法', short: '工法', dx: 0,  dy: -1, anchor: 'middle', lx: 190, ly: 28 },
+          { key: 'view', label: '光影與草木', short: '風景', dx: 1,  dy: 0,  anchor: 'start',  lx: 318, ly: 149 },
+          { key: 'folk', label: '聚落與日常', short: '日常', dx: 0,  dy: 1,  anchor: 'middle', lx: 190, ly: 274 },
+          { key: 'time', label: '傷痕與記憶', short: '痕跡', dx: -1, dy: 0,  anchor: 'end',    lx: 62,  ly: 149 }
         ];
 
         var cx = 190, cy = 144, maxR = 96;
@@ -3365,7 +3365,7 @@
           var val = score[a.key] || 0;
           var pct = Math.round((val / totalScore) * 100);
           svg += '<text x="' + a.lx + '" y="' + a.ly + '" text-anchor="' + a.anchor + '" font-family="' + SANS + '" font-size="13.5" font-weight="900" fill="' + (isTop ? '#C6491E' : '#183254') + '">' + a.short + '</text>';
-          svg += '<text x="' + a.lx + '" y="' + (a.ly + 16) + '" text-anchor="' + a.anchor + '" font-family="' + SANS + '" font-size="11.5" font-weight="700" fill="#5C5246">' + val + ' 分 (' + pct + '%)</text>';
+          svg += '<text x="' + a.lx + '" y="' + (a.ly + 16) + '" text-anchor="' + a.anchor + '" font-family="' + SANS + '" font-size="11.5" font-weight="700" fill="#5C5246">' + val + ' 分 ' ;
         });
 
         svg += '</svg>';
@@ -3383,7 +3383,7 @@
           var isTop = (a.key === topKey);
           return '<div class="radar-item' + (isTop ? ' is-top' : '') + '">' +
             '<span class="radar-item-name">' + (isTop ? '★ ' : '') + a.label + '</span>' +
-            '<span class="radar-item-val">' + val + ' 分 · ' + pct + '%</span>' +
+            '<span class="radar-item-val">' + pct + '%</span>' +
             '</div>';
         }).join('');
       }
