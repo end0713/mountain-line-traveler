@@ -3462,7 +3462,48 @@
         state.i = 0;
         state.answers = [];
         state.lock = false;
+        try {
+          if (window.history && window.history.replaceState) {
+            var cleanUrl = window.location.pathname + window.location.search.replace(/[?&](result|type)=[^&]*/g, '').replace(/^&/, '?').replace(/\?$/, '');
+            window.history.replaceState(null, '', cleanUrl);
+          }
+        } catch (e) {}
         show('intro');
+      }
+
+      /* 透過網址參數（?result=eng / ?type=time）或 Hash（#eng / #result=folk）直接測試各類型結果頁面 */
+      function resolveUrlResultKey() {
+        var validKeys = ['eng', 'time', 'folk', 'view'];
+        var searchParams = new URLSearchParams(window.location.search || '');
+        var raw = searchParams.get('result') || searchParams.get('type') || '';
+
+        if (!raw && window.location.hash) {
+          var hashText = window.location.hash.replace(/^#/, '');
+          if (hashText.indexOf('=') > -1) {
+            var hashParams = new URLSearchParams(hashText);
+            raw = hashParams.get('result') || hashParams.get('type') || '';
+          } else {
+            raw = hashText;
+          }
+        }
+
+        raw = raw.trim().toLowerCase();
+        return validKeys.indexOf(raw) > -1 ? raw : null;
+      }
+
+      function applyUrlPreview(targetKey) {
+        if (!targetKey || !TYPES[targetKey]) return false;
+        /* 依目標類型自動產生一組貼近真實踏查的分佈作答，確保計算與雷達圖正常運作 */
+        var otherKeys = ORDER.filter(function (k) { return k !== targetKey; });
+        state.answers = Q.map(function (q, qi) {
+          var desiredType = (qi === 1) ? otherKeys[0] : (qi === 3 ? otherKeys[1] : targetKey);
+          var idx = q.opts.findIndex(function (o) { return o.t === desiredType; });
+          return idx > -1 ? idx : 0;
+        });
+        state.i = Q.length - 1;
+        buildResult();
+        show('result');
+        return true;
       }
 
       /* 事件綁定 */
@@ -3577,149 +3618,147 @@
         $('#stage').insertBefore(sk, $('#stage').firstChild);
         bindCustomDecor();
         preloadCustomArt();
-        playIntro();
+        var urlTarget = resolveUrlResultKey();
+        if (!applyUrlPreview(urlTarget)) {
+          playIntro();
+        }
       } catch (e) {}
+
+      window.addEventListener('hashchange', function () {
+        var urlTarget = resolveUrlResultKey();
+        if (urlTarget) applyUrlPreview(urlTarget);
+      });
 
       /* =====================================================================
          背景音樂（BGM）系統：支援外部 bgm.mp3，若無檔案則自動以 Web Audio 演奏抒情山線旋律
          ===================================================================== */
-      (function initBGM() {
-        var btn = $('#bgmToggle');
-        var label = $('#bgmLabel');
-        var audio = $('#bgmAudio');
-        if (!btn || !audio) return;
+      var bgmBtn = $('#bgmToggle');
+      var bgmLabel = $('#bgmLabel');
+      var bgmAudio = $('#bgmAudio');
+      var bgmState = {
+        playing: false,
+        useSynth: false,
+        audioError: false,
+        ctx: null,
+        timer: null,
+        step: 0
+      };
 
-        var isPlaying = false;
-        var userMuted = false;
-        var useAudioFile = false;
-        var ctx = null;
-        var masterGain = null;
-        var loopTimer = null;
-        var step = 0;
-
-        /* 溫暖懷舊的五聲音階鋼琴旋律（C大調：Do Re Mi Sol La） */
-        var MELODY = [
-          523.25, 0, 659.25, 587.33, 523.25, 0, 392.00, 0,
-          440.00, 523.25, 587.33, 0, 659.25, 0, 0, 0,
-          783.99, 0, 659.25, 587.33, 523.25, 440.00, 392.00, 0,
-          440.00, 0, 523.25, 0, 523.25, 0, 0, 0
-        ];
-        var BASS = [
-          130.81, 0, 0, 0, 196.00, 0, 0, 0,
-          174.61, 0, 0, 0, 130.81, 0, 196.00, 0,
-          130.81, 0, 0, 0, 164.81, 0, 0, 0,
-          174.61, 0, 196.00, 0, 130.81, 0, 0, 0
-        ];
-
-        audio.volume = 0.35;
-        audio.addEventListener('canplaythrough', function () {
-          useAudioFile = true;
+      if (bgmAudio) {
+        bgmAudio.volume = 0.35;
+        bgmAudio.addEventListener('error', function () {
+          bgmState.audioError = true;
+          if (bgmState.playing) {
+            bgmAudio.pause();
+            startSynthBGM();
+          }
         });
-        audio.addEventListener('error', function () {
-          useAudioFile = false;
-        });
+      }
 
-        function updateUI(playing) {
-          isPlaying = playing;
-          btn.classList.toggle('is-playing', playing);
-          btn.setAttribute('aria-pressed', String(playing));
-          label.textContent = playing ? '音樂開' : '音樂關';
-        }
-
-        function playTone(freq, duration, vol, type) {
-          if (!ctx || !masterGain || !freq) return;
-          var now = ctx.currentTime;
-          var osc = ctx.createOscillator();
-          var g = ctx.createGain();
-          osc.type = type || 'sine';
-          osc.frequency.setValueAtTime(freq, now);
-
-          /* 柔和鋼琴包絡線（淡入與自然延音） */
-          g.gain.setValueAtTime(0.0001, now);
-          g.gain.linearRampToValueAtTime(vol, now + 0.04);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-          osc.connect(g);
-          g.connect(masterGain);
-          osc.start(now);
-          osc.stop(now + duration + 0.05);
-        }
-
-        function startSynth() {
+      /* 內建溫柔五聲音階鋼琴旋律合成器（無外部音檔時自動接手） */
+      function playSoftNote(freq, duration) {
+        try {
           var AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return;
-          if (!ctx) {
-            ctx = new AudioCtx();
-            masterGain = ctx.createGain();
-            masterGain.gain.setValueAtTime(0.22, ctx.currentTime);
-            masterGain.connect(ctx.destination);
-          }
-          if (ctx.state === 'suspended') {
-            ctx.resume();
-          }
-          if (loopTimer) clearInterval(loopTimer);
-          loopTimer = setInterval(function () {
-            if (!isPlaying) return;
-            var idx = step % MELODY.length;
-            if (MELODY[idx]) playTone(MELODY[idx], 1.35, 0.28, 'triangle');
-            if (BASS[idx]) playTone(BASS[idx], 2.2, 0.24, 'sine');
-            step++;
-          }, 520);
-        }
+          if (!bgmState.ctx) bgmState.ctx = new AudioCtx();
+          var ctx = bgmState.ctx;
+          if (ctx.state === 'suspended') ctx.resume();
 
-        function stopSynth() {
-          if (loopTimer) {
-            clearInterval(loopTimer);
-            loopTimer = null;
-          }
-        }
+          var now = ctx.currentTime;
+          var osc = ctx.createOscillator();
+          var sub = ctx.createOscillator();
+          var gain = ctx.createGain();
 
-        function startBGM() {
-          if (isPlaying) return;
-          if (useAudioFile) {
-            audio.play().then(function () {
-              updateUI(true);
-            }).catch(function () {
-              useAudioFile = false;
-              startSynth();
-              updateUI(true);
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          sub.type = 'triangle';
+          sub.frequency.setValueAtTime(freq * 0.5, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          sub.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(now);
+          sub.start(now);
+          osc.stop(now + duration + 0.05);
+          sub.stop(now + duration + 0.05);
+        } catch (e) {}
+      }
+
+      function startSynthBGM() {
+        stopSynthBGM();
+        bgmState.useSynth = true;
+        /* C 大調懷舊五聲音階慢板旋律（Hz） */
+        var melody = [
+          261.63, 329.63, 392.00, 440.00,
+          392.00, 329.63, 293.66, 329.63,
+          261.63, 392.00, 523.25, 440.00,
+          392.00, 329.63, 293.66, 261.63
+        ];
+        playSoftNote(melody[bgmState.step % melody.length], 1.6);
+        bgmState.step++;
+        bgmState.timer = setInterval(function () {
+          if (!bgmState.playing) return;
+          playSoftNote(melody[bgmState.step % melody.length], 1.6);
+          bgmState.step++;
+        }, 1250);
+      }
+
+      function stopSynthBGM() {
+        if (bgmState.timer) {
+          clearInterval(bgmState.timer);
+          bgmState.timer = null;
+        }
+      }
+
+      function updateBgmUI() {
+        if (!bgmBtn || !bgmLabel) return;
+        bgmBtn.classList.toggle('is-playing', bgmState.playing);
+        bgmBtn.setAttribute('aria-pressed', String(bgmState.playing));
+        bgmLabel.textContent = bgmState.playing ? '音樂開' : '音樂關';
+      }
+
+      function startBGM() {
+        if (bgmState.playing) return;
+        bgmState.playing = true;
+        updateBgmUI();
+
+        if (bgmAudio && !bgmState.audioError) {
+          var p = bgmAudio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(function () {
+              bgmState.audioError = true;
+              if (bgmState.playing) startSynthBGM();
             });
-          } else {
-            startSynth();
-            updateUI(true);
           }
+        } else {
+          startSynthBGM();
         }
+      }
 
-        function stopBGM() {
-          if (!isPlaying) return;
-          audio.pause();
-          stopSynth();
-          updateUI(false);
+      function stopBGM() {
+        bgmState.playing = false;
+        updateBgmUI();
+        if (bgmAudio) {
+          try { bgmAudio.pause(); } catch (e) {}
         }
+        stopSynthBGM();
+      }
 
-        /* 切換按鈕點擊事件 */
-        btn.addEventListener('click', function (e) {
+      if (bgmBtn) {
+        bgmBtn.addEventListener('click', function (e) {
           e.stopPropagation();
-          if (isPlaying) {
-            userMuted = true;
+          if (bgmState.playing) {
             stopBGM();
           } else {
-            userMuted = false;
             startBGM();
           }
         });
-
-        /* 瀏覽器規範：使用者首次點擊畫面（例如點開信封或出發）時自動啟動 BGM */
-        function autoUnlock() {
-          if (!userMuted && !isPlaying) {
-            startBGM();
-          }
-          document.removeEventListener('pointerdown', autoUnlock);
-          document.removeEventListener('keydown', autoUnlock);
-        }
-        document.addEventListener('pointerdown', autoUnlock, { once: true });
-        document.addEventListener('keydown', autoUnlock, { once: true });
-      })();
+      }
     })();
   </script>
 </body>
