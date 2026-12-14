@@ -3363,9 +3363,8 @@
         axes.forEach(function (a) {
           var isTop = (a.key === topKey);
           var val = score[a.key] || 0;
-          var pct = Math.round((val / totalScore) * 100);
           svg += '<text x="' + a.lx + '" y="' + a.ly + '" text-anchor="' + a.anchor + '" font-family="' + SANS + '" font-size="13.5" font-weight="900" fill="' + (isTop ? '#C6491E' : '#183254') + '">' + a.short + '</text>';
-          svg += '<text x="' + a.lx + '" y="' + (a.ly + 16) + '" text-anchor="' + a.anchor + '" font-family="' + SANS + '" font-size="11.5" font-weight="700" fill="#5C5246">' + val + ' 分</text> ' ;
+          svg += '<text x="' + a.lx + '" y="' + (a.ly + 16) + '" text-anchor="' + a.anchor + '" font-family="' + SANS + '" font-size="11.5" font-weight="700" fill="#5C5246">' + val + ' 分</text>';
         });
 
         svg += '</svg>';
